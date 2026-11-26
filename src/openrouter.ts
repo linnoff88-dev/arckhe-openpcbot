@@ -52,7 +52,7 @@ export async function openrouterChat(
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`,
-        'HTTP-Referer': 'https://github.com/inematds/openpcbot',
+        'HTTP-Referer': 'https://github.com/linnoff88-dev/openpcbot',
         'X-Title': 'OpenPCBot',
       },
       body: JSON.stringify({

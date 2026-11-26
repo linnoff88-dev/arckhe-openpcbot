@@ -878,7 +878,7 @@ export function createBot(): Bot {
       'Via /claude, o bot acessa Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube usando o gws CLI.\n' +
       'Ex: "quantas mensagens tenho no inbox", "agenda de amanha", "lista meus arquivos no Drive"\n\n' +
 
-      '<b>inemaVOX (video local: transcrever / dublar / cortar / baixar)</b>\n' +
+      '<b>ARCKHÉVOX (video local: transcrever / dublar / cortar / baixar)</b>\n' +
       'Manda URL de YouTube, TikTok, Instagram, Vimeo, Facebook — vai pro vox automatico (default: transcrever).\n' +
       '• "transcreve &lt;url&gt;" — Whisper GPU local\n' +
       '• "baixa &lt;url&gt;" — so download\n' +
@@ -895,7 +895,7 @@ export function createBot(): Bot {
 
       '<b>mkivideos (fila de videos: explicativo / curso / demo)</b>\n' +
       '/mkivideos explicativo &lt;assunto&gt; — video explicativo\n' +
-      '/mkivideos curso &lt;link&gt; — videos do curso INEMA\n' +
+      '/mkivideos curso &lt;link&gt; — videos do curso ARCKHÉ\n' +
       '/mkivideos demo &lt;link do app&gt; — video demonstrativo\n' +
       '/mkivideos fila — ver a fila (1 por vez, FIFO)\n' +
       '/mkivideos fila cancelar &lt;id&gt; — cancela um job da fila\n' +
@@ -908,11 +908,11 @@ export function createBot(): Bot {
       '/handoff — Handoff estruturado pra outro agente / antes de /clear\n\n' +
 
       '<b>Servicos locais</b>\n' +
-      '• inemaimg — http://localhost:8000 (geracao de imagem)\n' +
-      '• inemaupsk — http://localhost:8002 (upscaler)\n' +
-      '• inemavox — http://localhost:8010 (transcricao/dub/cortes)\n' +
+      '• ARCKHÉimg — http://localhost:8000 (geracao de imagem)\n' +
+      '• ARCKHÉupsk — http://localhost:8002 (upscaler)\n' +
+      '• ARCKHÉvox — http://localhost:8010 (transcricao/dub/cortes)\n' +
       '• iccmonit — http://localhost:9003 (monitor)\n' +
-      '• inemamailer — https://mailer.inema.club (Cloudflare Worker, envio de email multi-tenant via API key)\n\n' +
+      '• ARCKHÉmailer — https://mailer.ARCKHÉ AI (Cloudflare Worker, envio de email multi-tenant via API key)\n\n' +
 
       '<b>Other</b>\n' +
       '/voice — Toggle voice mode\n' +

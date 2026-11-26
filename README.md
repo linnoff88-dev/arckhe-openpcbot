@@ -331,7 +331,7 @@ O Claude mantêÂ©m sessao persistente entre mensagens (context carry). Ollam
 
 ## Second Brain
 
-Sistema de "segundo cerebro" integrado ao bot. Baseado no [second-brain](https://github.com/inematds/second-brain).
+Sistema de "segundo cerebro" integrado ao bot. Baseado no [second-brain](https://github.com/linnoff88-dev/second-brain).
 
 Armazena notas, documentos e contexto num vault local (pasta com arquivos `.md`). O Claude le suas notas antes de responder e salva resumos depois de cada sessao. O conhecimento acumula ao longo do tempo.
 
@@ -871,7 +871,7 @@ Auditoria completa em [docs/security-performance-audit.md](./docs/security-perfo
 ## Upstream
 
 - Baseado no [ClaudeClaw](https://github.com/earlyaidopters/claudeclaw). Docs completos em [CLAUDECLAW_GUIDE.md](./CLAUDECLAW_GUIDE.md).
-- Second Brain baseado em [github.com/inematds/second-brain](https://github.com/inematds/second-brain).
+- Second Brain baseado em [github.com/linnoff88-dev/second-brain](https://github.com/linnoff88-dev/second-brain).
 
 ---
 

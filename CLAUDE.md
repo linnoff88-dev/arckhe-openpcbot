@@ -62,16 +62,16 @@ Execute. Don't explain what you're about to do — just do it. When [YOUR NAME] 
 | `agent-browser` | browse, scrape, click, fill form |
 | `maestro` | parallel tasks, scale output |
 | `skool-transcribe` | URL `skool.com/...`, "transcreve esse post do skool", "passa pra texto", "vox"/"local"/"whisper" para engine local |
-| `inemavox` | URL de vídeo YouTube/TikTok/Instagram/Vimeo/Facebook, "transcreve/baixa/dubla/corta esse vídeo", "que jobs rodei", "biblioteca de áudio", citar "vox"/"inemavox"/"whisper"/"parakeet" |
+| `ARCKHÉvox` | URL de vídeo YouTube/TikTok/Instagram/Vimeo/Facebook, "transcreve/baixa/dubla/corta esse vídeo", "que jobs rodei", "biblioteca de áudio", citar "vox"/"ARCKHÉvox"/"whisper"/"parakeet" |
 
 <!-- Add your own skills here. Format: `skill-name` | trigger words -->
 
-## Auto-trigger: URL de vídeo qualquer (inemaVOX)
+## Auto-trigger: URL de vídeo qualquer (ARCKHÉVOX)
 
-Quando o usuário mandar uma URL de YouTube, TikTok, Instagram, Vimeo, Facebook (ou outro site suportado por yt-dlp), assuma que quer enviar pro inemaVOX. Default = **transcrever**.
+Quando o usuário mandar uma URL de YouTube, TikTok, Instagram, Vimeo, Facebook (ou outro site suportado por yt-dlp), assuma que quer enviar pro ARCKHÉVOX. Default = **transcrever**.
 
-- Pré-flight: `bash skills/inemavox/vox.sh ping`. Se DOWN, avise e sugira `sudo systemctl start inemavox-api` — nêo tente continuar.
-- Submeter: `bash skills/inemavox/vox.sh submit <kind> "<url>"` onde kind = `transcribe` (default) | `download` | `dub` | `cut` (detecte pela mensagem).
+- Pré-flight: `bash skills/ARCKHÉvox/vox.sh ping`. Se DOWN, avise e sugira `sudo systemctl start ARCKHÉvox-api` — nêo tente continuar.
+- Submeter: `bash skills/ARCKHÉvox/vox.sh submit <kind> "<url>"` onde kind = `transcribe` (default) | `download` | `dub` | `cut` (detecte pela mensagem).
 - Responda em UMA linha curta: "vox: transcrevendo (job XXXX). Te aviso quando ficar pronto." e devolva o `job_id`.
 - Múltiplas URLs em sequência: chame `submit` pra cada uma. A fila do vox é serial FIFO — o vox enfileira sozinho, nêo precisa lógica de fila no bot.
 - Quando o usuário perguntar "ficou pronto?" / "status": `vox.sh status <id>`. Se `completed`, rode `vox.sh get <id> --format txt` (ou mp4 pra dub/download) e envie via `[SEND_FILE:...]` com resumo curto.
@@ -82,7 +82,7 @@ Quando o usuário mandar uma URL de YouTube, TikTok, Instagram, Vimeo, Facebook 
 Quando o usuário mandar uma URL `https://www.skool.com/<community>/<slug>?p=<id>` (mesmo sem pedir nada), assuma que quer transcrever e rode direto a skill `skool-transcribe`:
 
 - Default = engine `gemini` (cloud, rápido). Rode `skills/skool-transcribe/transcribe-gemini.sh "<url>" /tmp/skool-<timestamp>.md`.
-- Se o usuário disser "vox", "local", "whisper", "sem cloud" ou similar, use `transcribe-vox.sh` (precisa `inemavox-api` rodando).
+- Se o usuário disser "vox", "local", "whisper", "sem cloud" ou similar, use `transcribe-vox.sh` (precisa `ARCKHÉvox-api` rodando).
 - Se pedir "dubla esse post" / "dubla pra <lang>": `skills/skool-transcribe/dub-vox.sh "<url>" [--tgt <lang>]` (sempre vox). Tarefa longa — notify em checkpoints, devolva job_id na hora.
 - Avise no início ("transcrevendo via gemini..." / "via vox...") e, ao terminar, mande o arquivo via `[SEND_FILE:...]` com um resumo de 2-3 linhas do conteúdo no corpo da mensagem.
 - Tarefa longa: usar `scripts/notify.sh` em checkpoints (download ok, transcriçêo em andamento, pronto).

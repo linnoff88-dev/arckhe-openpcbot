@@ -1,6 +1,6 @@
 ---
 name: google-calendar
-description: Manage Google Calendar from Claude Code. Multi-account (inematds, nei2014, nei2024). Create events with Meet links, send invites, check availability, delete events.
+description: Manage Google Calendar from Claude Code. Multi-account (linnoff88-dev, nei2014, nei2024). Create events with Meet links, send invites, check availability, delete events.
 allowed-tools: Bash(python3 ~/.config/calendar/gcal.py *)
 ---
 
@@ -10,11 +10,11 @@ allowed-tools: Bash(python3 ~/.config/calendar/gcal.py *)
 
 | Alias     | Email                        |
 |-----------|------------------------------|
-| inematds  | inematds@gmail.com (default) |
+| linnoff88-dev  | linnoff88-dev@gmail.com (default) |
 | nei2014   | nei.maldaner2014@gmail.com   |
 | nei2024   | nei.maldaner2024@gmail.com   |
 
-Always use `--account ALIAS` to target a specific account. Omit for default (inematds).
+Always use `--account ALIAS` to target a specific account. Omit for default (linnoff88-dev).
 
 ## Commands
 
@@ -42,7 +42,7 @@ python3 ~/.config/calendar/gcal.py --account nei2014 get <event_id>
 ### Create event
 
 ```bash
-python3 ~/.config/calendar/gcal.py --account inematds create \
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev create \
   --title "Reuniêo X" \
   --date 2026-05-20 \
   --time 14:00 \
@@ -66,7 +66,7 @@ Flags:
 ### Update event
 
 ```bash
-python3 ~/.config/calendar/gcal.py --account inematds update <event_id> \
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev update <event_id> \
   --field title --value "Novo Título"
 ```
 
@@ -83,14 +83,14 @@ Sends cancellation notices to all attendees.
 ### Check free/busy
 
 ```bash
-python3 ~/.config/calendar/gcal.py --account inematds freebusy --date 2026-05-20
-python3 ~/.config/calendar/gcal.py --account inematds freebusy --date 2026-05-20 --days 3
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev freebusy --date 2026-05-20
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev freebusy --date 2026-05-20 --days 3
 ```
 
 ### Authenticate an account
 
 ```bash
-python3 ~/.config/calendar/gcal.py --account inematds auth
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev auth
 python3 ~/.config/calendar/gcal.py --account nei2014 auth
 python3 ~/.config/calendar/gcal.py --account nei2024 auth
 ```
@@ -142,13 +142,13 @@ Requires `~/.config/gmail/credentials.json` (Google OAuth 2.0 Desktop Client). S
 Authenticate each account once:
 
 ```bash
-python3 ~/.config/calendar/gcal.py --account inematds auth
+python3 ~/.config/calendar/gcal.py --account linnoff88-dev auth
 python3 ~/.config/calendar/gcal.py --account nei2014 auth
 python3 ~/.config/calendar/gcal.py --account nei2024 auth
 ```
 
 Tokens saved to:
-- `~/.config/calendar/token_inematds.json`
+- `~/.config/calendar/token_linnoff88-dev.json`
 - `~/.config/calendar/token_nei2014.json`
 - `~/.config/calendar/token_nei2024.json`
 

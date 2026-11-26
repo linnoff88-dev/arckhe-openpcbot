@@ -1434,7 +1434,7 @@ export function createBot(): Bot {
       const cancelMatch = rest.match(/^cancelar\s+(\d+)$/i);
       if (cancelMatch) {
         const ok = cancelJob(Number(cancelMatch[1]));
-        return ctx.reply(ok ? `🗑️ Job #${cancelMatch[1]} cancelado.` : `Não consegui cancelar #${cancelMatch[1]} (já rodando ou não existe).`);
+        return ctx.reply(ok ? `🗑️ Job #${cancelMatch[1]} cancelado.` : `Nêo consegui cancelar #${cancelMatch[1]} (já rodando ou nêo existe).`);
       }
       return ctx.reply(formatQueueList(listJobs(2000)));
     }

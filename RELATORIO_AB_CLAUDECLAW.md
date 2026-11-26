@@ -12,17 +12,17 @@
 |---|--------------|---------|---------|---------|
 | 1 | **Migrations SQL versionadas** | Baixo | Alto | Hoje qualquer schema change quebra prod |
 | 2 | **Exfiltration guard** | Baixo | Alto | Bot tem acesso a Gmail/Drive/Slack — vazar key é só uma resposta de Claude |
-| 3 | **Rate tracker + cost footer** | Baixo | Alto | Claude Max/API: você não sabe quanto cada turno custa |
+| 3 | **Rate tracker + cost footer** | Baixo | Alto | Claude Max/API: você nêo sabe quanto cada turno custa |
 | 4 | **OAuth health check** | Baixo | Médio | Token Slack/Google expira silenciosamente |
 | 5 | **Skill registry + health** | Médio | Médio | Skill quebrada hoje só aparece quando o usuário tenta usar |
-| 6 | **Memory consolidation (Gemini)** | Médio | Alto | Vault `.md` é leitura humana; consolidação é insight cross-session |
+| 6 | **Memory consolidation (Gemini)** | Médio | Alto | Vault `.md` é leitura humana; consolidaçêo é insight cross-session |
 | 7 | **Embeddings + busca semântica** | Médio | Alto | FTS5 é literal; embedding pega "preço" ↔ "valor" ↔ "custo" |
 | 8 | **Hooks system** | Médio | Médio | Plugar comportamento sem editar `bot.ts` |
 | 9 | **Mission Control (orchestrator + queue)** | Alto | Alto | Delegar tarefa async pra agente sem travar a conversa |
 | 10 | **Signal bridge** | Alto | Médio | Privacidade real além de Telegram/WhatsApp |
 | 11 | **War Room (voz ao vivo)** | Muito alto | Baixo (a menos que use) | Brinquedo legal mas nicho |
 
-Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9–11 são projetos.
+Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9–11 sêo projetos.
 
 ---
 
@@ -32,14 +32,14 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 **Como o ClaudeClaw OS faz:**
 - Pasta `migrations/` com arquivos `001_xxx.sql`, `002_xxx.sql`...
-- `src/migrations.ts` (66 linhas) lê a pasta, compara contra tabela `_migrations` no SQLite, aplica em ordem, em transação.
+- `src/migrations.ts` (66 linhas) lê a pasta, compara contra tabela `_migrations` no SQLite, aplica em ordem, em transaçêo.
 - Roda no boot, antes de qualquer query.
 
 **O que portar:**
 1. Copiar `src/migrations.ts` direto.
 2. Criar pasta `migrations/` no OpenPCBot.
 3. Mover o `CREATE TABLE` de hoje para `001_initial.sql`.
-4. Chamar `runMigrations(db)` no `src/db.ts` antes de retornar a conexão.
+4. Chamar `runMigrations(db)` no `src/db.ts` antes de retornar a conexêo.
 
 **Ganho:** schema evolui sem dor, sem perder dados.
 
@@ -47,7 +47,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 ## 2. Exfiltration guard — `src/exfiltration-guard.ts`
 
-**Estado atual no OpenPCBot:** zero proteção. Se o Claude resolver imprimir o conteúdo do `.env` numa resposta (jailbreak, acidente, prompt injection vindo de um e-mail processado), vai direto pro Telegram.
+**Estado atual no OpenPCBot:** zero proteçêo. Se o Claude resolver imprimir o conteúdo do `.env` numa resposta (jailbreak, acidente, prompt injection vindo de um e-mail processado), vai direto pro Telegram.
 
 **Como o ClaudeClaw OS faz:**
 - 154 linhas, zero deps, só regex.
@@ -67,7 +67,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 ## 3. Rate tracker + cost footer — `src/rate-tracker.ts` + `src/cost-footer.ts`
 
-**Estado atual no OpenPCBot:** você não sabe quanto cada turno do Claude custou nem quanto rodou no mês.
+**Estado atual no OpenPCBot:** você nêo sabe quanto cada turno do Claude custou nem quanto rodou no mês.
 
 **Como o ClaudeClaw OS faz:**
 - `rate-tracker.ts` (92 linhas): contabiliza tokens in/out por turno, salva em `token_usage` no SQLite.
@@ -89,7 +89,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 **Estado atual no OpenPCBot:** se o token Slack/Google expirar, o usuário descobre quando manda `/slack` e dá erro.
 
 **Como o ClaudeClaw OS faz:**
-- 139 linhas. Roda check periódico (cron interno) testando cada integração OAuth.
+- 139 linhas. Roda check periódico (cron interno) testando cada integraçêo OAuth.
 - Slack: chama `auth.test`. Google: pega lista de calendários. Etc.
 - Resultado vai pra dashboard e dispara alerta no Telegram quando algo expira.
 
@@ -98,13 +98,13 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 2. Adicionar entry no scheduler para rodar a cada 6h.
 3. Mandar notify quando algum check falhar.
 
-**Ganho:** zero surpresa. Token expirado vira alerta, não bug silencioso.
+**Ganho:** zero surpresa. Token expirado vira alerta, nêo bug silencioso.
 
 ---
 
 ## 5. Skill registry + health — `src/skill-registry.ts` + `src/skill-health.ts`
 
-**Estado atual no OpenPCBot:** skills carregam de `~/.claude/skills/` e funcionam ou não. Se uma skill tem dependência Python quebrada, só descobre na hora.
+**Estado atual no OpenPCBot:** skills carregam de `~/.claude/skills/` e funcionam ou nêo. Se uma skill tem dependência Python quebrada, só descobre na hora.
 
 **Como o ClaudeClaw OS faz:**
 - `skill-registry.ts` (268 linhas): scaneia o diretório, parseia frontmatter de cada skill, cataloga triggers.
@@ -122,7 +122,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 ## 6. Memory consolidation com Gemini — `src/memory-consolidate.ts`
 
-**Estado atual no OpenPCBot:** vault `.md` + memória SQLite. Busca é literal (FTS5). Não há síntese cross-session.
+**Estado atual no OpenPCBot:** vault `.md` + memória SQLite. Busca é literal (FTS5). Nêo há síntese cross-session.
 
 **Como o ClaudeClaw OS faz:**
 - 172 linhas. Roda periodicamente (ou via comando).
@@ -134,7 +134,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 **O que portar:**
 1. Copiar `memory-consolidate.ts` (depende de `embeddings.ts` — item 7).
 2. Schedule rodar 1×/dia ou após cada `/tldr`.
-3. Bonus: rodar consolidação **sobre o vault** também — gera nota `~/vault/insights/2026-05-01.md` semanal.
+3. Bonus: rodar consolidaçêo **sobre o vault** também — gera nota `~/vault/insights/2026-05-01.md` semanal.
 
 **Ganho:** o segundo cérebro deixa de ser arquivo morto e passa a destilar padrões. Casa perfeitamente com o vault `.md` do OpenPCBot.
 
@@ -142,7 +142,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 ## 7. Embeddings + busca semântica — `src/embeddings.ts`
 
-**Estado atual no OpenPCBot:** busca de memória só por FTS5 (texto literal). "Quanto cobrei do cliente X" não acha "valor proposto pra empresa X".
+**Estado atual no OpenPCBot:** busca de memória só por FTS5 (texto literal). "Quanto cobrei do cliente X" nêo acha "valor proposto pra empresa X".
 
 **Como o ClaudeClaw OS faz:**
 - 48 linhas. Wrapper fino sobre embeddings (Gemini embedding API ou similar).
@@ -155,7 +155,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 3. No `/brain`, gerar embedding ao salvar.
 4. Comando `/recall <query>` que busca semântica no vault.
 
-**Ganho:** memória encontra coisas pelo significado, não pela palavra exata. Combina com consolidation (item 6).
+**Ganho:** memória encontra coisas pelo significado, nêo pela palavra exata. Combina com consolidation (item 6).
 
 ---
 
@@ -166,12 +166,12 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 **Como o ClaudeClaw OS faz:**
 - 129 linhas. Registry com 5 pontos: `preMessage`, `postMessage`, `onSessionStart`, `onSessionEnd`, `onError`.
 - Cada hook tem timeout de 5s e roda em paralelo.
-- `exfiltration-guard`, `rate-tracker`, `cost-footer` são todos hooks.
+- `exfiltration-guard`, `rate-tracker`, `cost-footer` sêo todos hooks.
 
 **O que portar:**
 1. Copiar `hooks.ts`.
 2. Refatorar `bot.ts` para emitir `preMessage`/`postMessage` em vez de chamadas hardcoded.
-3. Cada subsistema novo (ex: notify quando custo > X) vira hook, não edição do bot.
+3. Cada subsistema novo (ex: notify quando custo > X) vira hook, nêo ediçêo do bot.
 
 **Ganho:** extensibilidade limpa. Casa com a filosofia "tudo é skill" do projeto.
 
@@ -179,14 +179,14 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 ## 9. Mission Control: orchestrator + queue — `src/orchestrator.ts` + `src/mission-cli.ts` + `src/message-queue.ts` + `src/message-classifier.ts`
 
-**Estado atual no OpenPCBot:** agentes especialistas existem (comms/content/ops/research) mas cada um é um **bot Telegram separado**. Não há fila assíncrona. Você fala com cada um diretamente.
+**Estado atual no OpenPCBot:** agentes especialistas existem (comms/content/ops/research) mas cada um é um **bot Telegram separado**. Nêo há fila assíncrona. Você fala com cada um diretamente.
 
 **Como o ClaudeClaw OS faz:**
 - `orchestrator.ts` (262 linhas): aceita "missões" — payload `{agent, title, prompt, priority}`.
 - `mission-cli.ts` (143 linhas): CLI `mission-cli create --agent research --title X "prompt"`.
 - `message-queue.ts` (55 linhas) + `message-classifier.ts` (85 linhas): fila persistente com prioridade, classificador decidindo agente.
 - Dashboard mostra fila, status, resultado.
-- O agente principal (`/claude`) pode delegar via missão sem bloquear.
+- O agente principal (`/claude`) pode delegar via missêo sem bloquear.
 
 **O que portar:**
 1. Copiar os 4 arquivos como bloco.
@@ -194,9 +194,9 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 3. Adicionar `/mission research "investiga X"` no bot.
 4. Resultado volta no Telegram quando o agente termina.
 
-**Ganho:** delegação real. Hoje no OpenPCBot, "fala com o research" é trocar de bot. Com missões, é `/mission research X` e segue conversando enquanto o research trabalha.
+**Ganho:** delegaçêo real. Hoje no OpenPCBot, "fala com o research" é trocar de bot. Com missões, é `/mission research X` e segue conversando enquanto o research trabalha.
 
-**Atenção:** o roteador automático que o OpenPCBot já tem (`router.ts`) é **diferente** — ele escolhe **LLM** (Claude × Ollama × Codex). O orchestrator do ClaudeClaw escolhe **agente especialista** (research × comms). Os dois coexistem bem.
+**Atençêo:** o roteador automático que o OpenPCBot já tem (`router.ts`) é **diferente** — ele escolhe **LLM** (Claude × Ollama × Codex). O orchestrator do ClaudeClaw escolhe **agente especialista** (research × comms). Os dois coexistem bem.
 
 ---
 
@@ -212,7 +212,7 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 
 **Ganho:** privacidade. Quem prefere Signal a WhatsApp ganha o canal.
 
-**Quando NÃO portar:** se você não usa Signal, pula. É infra cara para benefício de nicho.
+**Quando NêO portar:** se você nêo usa Signal, pula. É infra cara para benefício de nicho.
 
 ---
 
@@ -224,13 +224,13 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 - ~2200 linhas no total. Sala de voz ao vivo via Pipecat + Daily.co + Gemini Live.
 - Você "entra" numa call e conversa com seus agentes especialistas em tempo real.
 
-**Quando NÃO portar:** quase sempre. É feature impressionante mas com setup pesado (Python venv, Pipecat, Daily.co API). ROI baixo a menos que você de fato faça reuniões com o time-de-IA.
+**Quando NêO portar:** quase sempre. É feature impressionante mas com setup pesado (Python venv, Pipecat, Daily.co API). ROI baixo a menos que você de fato faça reuniões com o time-de-IA.
 
 ---
 
-## Plano de ação sugerido (3 sprints)
+## Plano de açêo sugerido (3 sprints)
 
-### Sprint 1 — Profissionalização (final de semana)
+### Sprint 1 — Profissionalizaçêo (final de semana)
 - [ ] Migrations versionadas (item 1)
 - [ ] Exfiltration guard (item 2)
 - [ ] Rate tracker + cost footer (item 3)
@@ -242,19 +242,19 @@ Fazer 1–4 num final de semana já profissionaliza o OpenPCBot. 5–8 depois. 9
 - [ ] Skill registry + health (item 5)
 - [ ] Hooks system (item 8) — refatorar os 4 itens do Sprint 1 para virarem hooks
 
-### Sprint 3 — Delegação real (projeto)
+### Sprint 3 — Delegaçêo real (projeto)
 - [ ] Mission Control completo (item 9)
 - [ ] Signal bridge (item 10) — só se você usa Signal
 - [ ] War Room (item 11) — só se for fazer call com agentes
 
 ---
 
-## O que NÃO faz sentido portar
+## O que NêO faz sentido portar
 
 - **Ecossistema launchd (mac):** OpenPCBot é Linux/systemd. Manter assim.
-- **`agents/_template` com propagação de capabilities (commit `e048a32`):** o OpenPCBot já tem agentes especialistas. Pode olhar a ideia mas não precisa do código.
+- **`agents/_template` com propagaçêo de capabilities (commit `e048a32`):** o OpenPCBot já tem agentes especialistas. Pode olhar a ideia mas nêo precisa do código.
 - **Pikastream skill:** nicho.
-- **`battle-test.ts`:** o OpenPCBot já tem multi-LLM nativo, dá pra fazer comparação melhor com o que tem.
+- **`battle-test.ts`:** o OpenPCBot já tem multi-LLM nativo, dá pra fazer comparaçêo melhor com o que tem.
 
 ---
 

@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-A arquitetura é mais enxuta do que parece: o bot faz **escrita direta** no vault, mas a **leitura/síntese** é delegada pro Claude com prompt construído em runtime. O vault é uma pasta `~/vault/` com `.md` puro — não tem indexação, não tem DB paralelo. Claude usa Read/Write/Bash para ler. Bot usa `fs` para escrever.
+A arquitetura é mais enxuta do que parece: o bot faz **escrita direta** no vault, mas a **leitura/síntese** é delegada pro Claude com prompt construído em runtime. O vault é uma pasta `~/vault/` com `.md` puro — nêo tem indexaçêo, nêo tem DB paralelo. Claude usa Read/Write/Bash para ler. Bot usa `fs` para escrever.
 
 ---
 
@@ -40,12 +40,12 @@ A arquitetura é mais enxuta do que parece: o bot faz **escrita direta** no vaul
   source: telegram
   ---
   ```
-- Função: `saveToBrain()` em `bot.ts:145-160`
+- Funçêo: `saveToBrain()` em `bot.ts:145-160`
 
 ### b) Arquivo com legenda `/brain` ou trigger natural — `bot.ts:1637-1641`
 
 - `cp` do arquivo do Telegram para `~/vault/inbox/<filename>`
-- Função: `saveFileToBrain()` em `bot.ts:162-174`
+- Funçêo: `saveFileToBrain()` em `bot.ts:162-174`
 
 ### c) Triggers de linguagem natural — `bot.ts:135` (regex) + `bot.ts:1381-1389`
 
@@ -68,7 +68,7 @@ Detecta em mensagem normal, extrai o conteúdo depois do trigger (`stripBrainTri
 
 ## 3. **Leitura/síntese** — bot manda prompt, Claude faz o trabalho
 
-Sacada principal: `/daily` e `/tldr` **não tocam no filesystem direto**. Eles só constroem um prompt e mandam pro Claude via `handleMessage()`. O Claude, com Read/Write/Bash, é quem lê e escreve o vault.
+Sacada principal: `/daily` e `/tldr` **nêo tocam no filesystem direto**. Eles só constroem um prompt e mandam pro Claude via `handleMessage()`. O Claude, com Read/Write/Bash, é quem lê e escreve o vault.
 
 ### `/daily` ou `/dia` — `bot.ts:1344-1354`
 
@@ -89,7 +89,7 @@ Save as a markdown note in the most relevant folder under ~/vault
 Also append a brief summary to ~/vault/memory.md with today's date.
 ```
 
-Claude usa as skills `daily` (`skills/daily/SKILL.md`) e `tldr` (`skills/tldr/SKILL.md`) que estão em `~/.claude/skills/` para guiar o comportamento. Cada skill tem o template do markdown a gerar.
+Claude usa as skills `daily` (`skills/daily/SKILL.md`) e `tldr` (`skills/tldr/SKILL.md`) que estêo em `~/.claude/skills/` para guiar o comportamento. Cada skill tem o template do markdown a gerar.
 
 ---
 
@@ -122,8 +122,8 @@ Formato típico:
 ---
 
 ### 2026-05-01
-- Decidido: usar Gemini para file-intel por padrão
-- Lembrar: cliente X prefere comunicação async
+- Decidido: usar Gemini para file-intel por padrêo
+- Lembrar: cliente X prefere comunicaçêo async
 - Next: revisar proposta até sexta
 
 ---
@@ -137,7 +137,7 @@ Formato típico:
 ## Fluxo de uso típico
 
 ```
-Manhã:    /daily          → Claude lê vault + memory.md + inbox, lista 3 prioridades
+Manhê:    /daily          → Claude lê vault + memory.md + inbox, lista 3 prioridades
 Durante:  "guarda isso: X" → bot.ts escreve direto em ~/vault/inbox/
           PDF + /brain     → bot.ts copia pra ~/vault/inbox/
 Fim dia:  /tldr           → Claude resume conversa, salva nota em pasta certa,
@@ -149,17 +149,17 @@ Quando precisa:  /file-intel ~/vault/inbox/ → Gemini/Claude/Ollama processam t
 
 ## Pontos fortes do design
 
-1. **Bot escreve direto, Claude lê via tools.** Não duplica lógica de FS no Node.
+1. **Bot escreve direto, Claude lê via tools.** Nêo duplica lógica de FS no Node.
 2. **Vault é só `.md`.** Funciona com Obsidian, VSCode, `cat`, qualquer editor.
-3. **Triggers naturais.** Não precisa decorar comando.
+3. **Triggers naturais.** Nêo precisa decorar comando.
 4. **memory.md como log acumulativo** dá um "histórico de decisões" legível.
 5. **File-intel com 3 fallbacks** sobrevive a falha de qualquer LLM.
 
 ## Pontos fracos / oportunidades
 
-| Limitação atual | Como resolver |
+| Limitaçêo atual | Como resolver |
 |-----------------|---------------|
-| Sem busca semântica — `grep` não acha "preço" quando você escreveu "valor" | Embeddings (item 7 do RELATORIO_AB_GANHOS.md) |
+| Sem busca semântica — `grep` nêo acha "preço" quando você escreveu "valor" | Embeddings (item 7 do RELATORIO_AB_GANHOS.md) |
 | Sem síntese cross-vault — `memory.md` cresce sem ser destilado | Memory consolidation com Gemini (item 6) |
 | Inbox pode lotar — sem rotina automática movendo de `inbox/` para `projects/` ou `archive/` | Cron rodando Claude periodicamente para classificar inbox |
 | Sem índice — cada `/daily` Claude lê vault inteiro de novo (caro em vault grande) | Cache em SQLite com hash dos arquivos |

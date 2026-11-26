@@ -49,7 +49,7 @@ const SEMANTIC_SIGNALS = /\b(my|i am|i'm|i prefer|remember|always|never)\b/i;
 | `"oi"` (≤20 chars) | nenhum | descartado |
 | `/brain X` (começa com /) | nenhum | descartado |
 
-**Limitação crítica:** o regex é só inglês. Mensagem em PT-BR como "eu prefiro modo escuro" cai em **episodic** porque nenhum signal bate. Ver `TODO_MEMORIA.md`.
+**Limitaçêo crítica:** o regex é só inglês. Mensagem em PT-BR como "eu prefiro modo escuro" cai em **episodic** porque nenhum signal bate. Ver `TODO_MEMORIA.md`.
 
 ### Onde salva — tabela `memories` + FTS5 (`db.ts:32-45`)
 
@@ -80,7 +80,7 @@ Triggers automáticos espelham `memories` em `memories_fts` (insert/update/delet
 | Decay diário (`decayMemories`) | salience *= 0.98 |
 | salience < 0.1 | **deletada** |
 
-Resultado: memória útil cresce, memória ignorada some. Sem intervenção do usuário.
+Resultado: memória útil cresce, memória ignorada some. Sem intervençêo do usuário.
 
 ### Quando busca — toda mensagem nova — `memory.ts:23-58`
 
@@ -155,15 +155,15 @@ O Claude (e os outros LLMs) recebem esse bloco automaticamente.
 
 ## Tabela comparativa dos dois sistemas
 
-| Dimensão | Sistema 1 (SQLite) | Sistema 2 (Vault) |
+| Dimensêo | Sistema 1 (SQLite) | Sistema 2 (Vault) |
 |----------|--------------------|--------------------|
 | Quando salva | Automático, toda msg > 20 chars | Trigger explícito |
 | Quem decide o que salvar | Regex (`my/i am/prefer/remember`) | Usuário com `/brain` ou frase natural |
 | Onde mora | `store/openpcbot.db` | `~/vault/*.md` |
 | Formato | Texto cru numa coluna | Markdown com frontmatter |
 | Busca | FTS5 (palavra literal) + recência | Claude lê o vault todo via `find/grep/Read` |
-| Quando é usado | Toda mensagem (injeção automática) | Só em `/daily`, `/tldr`, `/file-intel` |
-| Decay | Sim, 2%/dia, deleta <0.1 | Não, permanente |
+| Quando é usado | Toda mensagem (injeçêo automática) | Só em `/daily`, `/tldr`, `/file-intel` |
+| Decay | Sim, 2%/dia, deleta <0.1 | Nêo, permanente |
 | Visibilidade | Invisível (DB) | Editável em qualquer editor |
 | Tamanho | Limite implícito via decay | Cresce sem limite |
 
@@ -171,15 +171,15 @@ O Claude (e os outros LLMs) recebem esse bloco automaticamente.
 
 ## Como o bot "sabe" o que armazenar
 
-**Sistema 1 (SQLite):** sabe porque **salva tudo automaticamente**. Critério é grosseiro: tamanho > 20, não começa com `/`. Filtro de "importância" é o regex inglês que decide entre `semantic` (longa duração) e `episodic` (decay rápido). Não há LLM julgando importância — é regex burro mesmo.
+**Sistema 1 (SQLite):** sabe porque **salva tudo automaticamente**. Critério é grosseiro: tamanho > 20, nêo começa com `/`. Filtro de "importância" é o regex inglês que decide entre `semantic` (longa duraçêo) e `episodic` (decay rápido). Nêo há LLM julgando importância — é regex burro mesmo.
 
-**Sistema 2 (Vault):** sabe porque **o usuário pediu**. Ou via `/brain`, ou via frase como "guarda isso", ou via arquivo com legenda. O bot não decide — o humano decide.
+**Sistema 2 (Vault):** sabe porque **o usuário pediu**. Ou via `/brain`, ou via frase como "guarda isso", ou via arquivo com legenda. O bot nêo decide — o humano decide.
 
 ## Como o bot "sabe" quando buscar
 
-**Sistema 1:** busca **antes de cada turno**. Sem condição, sempre. Pega 3 por palavra-chave + 5 por recência, joga no prompt do LLM.
+**Sistema 1:** busca **antes de cada turno**. Sem condiçêo, sempre. Pega 3 por palavra-chave + 5 por recência, joga no prompt do LLM.
 
-**Sistema 2:** busca **só quando o humano comanda**. Sem `/daily`, `/tldr` ou pergunta explícita ao Claude, o vault não é lido.
+**Sistema 2:** busca **só quando o humano comanda**. Sem `/daily`, `/tldr` ou pergunta explícita ao Claude, o vault nêo é lido.
 
 ---
 
@@ -187,10 +187,10 @@ O Claude (e os outros LLMs) recebem esse bloco automaticamente.
 
 1. **Regex SEMANTIC_SIGNALS é só inglês.** Mensagem PT-BR cai sempre em `episodic` e some rápido. Fix: adicionar termos PT-BR ao regex.
 
-2. **SQLite e vault não conversam.** `/brain` não vai pro SQLite. Memória SQLite não vai pro vault. Os dois sistemas são paralelos e ignoram um ao outro.
+2. **SQLite e vault nêo conversam.** `/brain` nêo vai pro SQLite. Memória SQLite nêo vai pro vault. Os dois sistemas sêo paralelos e ignoram um ao outro.
 
-3. **Busca FTS5 é literal.** "preço" não acha "valor". Resolve com embeddings.
+3. **Busca FTS5 é literal.** "preço" nêo acha "valor". Resolve com embeddings.
 
-4. **Vault não é injetado automaticamente.** Só via `/daily`. Conhecimento valioso fica esperando você pedir. Resolve com memory consolidation Gemini que destila vault em insights pequenos que entram no contexto automático.
+4. **Vault nêo é injetado automaticamente.** Só via `/daily`. Conhecimento valioso fica esperando você pedir. Resolve com memory consolidation Gemini que destila vault em insights pequenos que entram no contexto automático.
 
-5. **Não há deduplicação semântica.** Se você falar 10x "my dog is Rex", vira 10 entradas separadas no SQLite.
+5. **Nêo há deduplicaçêo semântica.** Se você falar 10x "my dog is Rex", vira 10 entradas separadas no SQLite.

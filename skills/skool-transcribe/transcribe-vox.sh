@@ -31,7 +31,7 @@ OUT_ABS="$(readlink -f "$OUT" 2>/dev/null || echo "$OUT")"
 OUT_DIR="$(dirname "$OUT_ABS")"
 OUT_BASE="$(basename "$OUT_ABS" .txt)"
 
-ENV_FILE="/home/nmaldaner/projetos/openpcbot/.env"
+ENV_FILE="/home/nmaldaner/projetos/arckhe-openpcbot/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 : "${SKOOL_COOKIE:?Defina SKOOL_COOKIE no .env}"
 

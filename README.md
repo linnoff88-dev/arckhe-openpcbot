@@ -1,6 +1,6 @@
-ï»¿# OpenPCBot
+# OpenPCBot
 
-![OpenPCBot Banner](assets/banner.jpg)
+![OpenPCBot Banner](capa/capa.png)
 
 Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).
 
@@ -33,7 +33,7 @@ Inclui um sistema de "segundo cerebro" que armazena notas, documentos e contexto
 | Voice STT | Groq Whisper |
 | Voice TTS | ElevenLabs / Gradium / macOS say |
 | Second Brain | Vault local (.md) + Gemini/Claude/Ollama para processamento |
-| Google Workspace | gws CLI (`@googleworkspace/cli`) ê¢â¬â Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube |
+| Google Workspace | gws CLI (`@googleworkspace/cli`) — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube |
 | Servico | systemd user service |
 
 ---
@@ -78,8 +78,8 @@ O Claude tem acesso completo: bash, file system, web search, MCP servers, skills
 - **Obsidian auto-injection** de tarefas abertas para agentes
 - **Hive mind** para logs cross-agent
 - **Project resolver** para navegacao entre projetos locais
-- **Second Brain** ê¢â¬â vault de notas com comandos /brain, /daily, /tldr e triggers naturais
-- **Google Workspace** ê¢â¬â Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube via gws CLI
+- **Second Brain** — vault de notas com comandos /brain, /daily, /tldr e triggers naturais
+- **Google Workspace** — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube via gws CLI
 
 ---
 
@@ -87,54 +87,54 @@ O Claude tem acesso completo: bash, file system, web search, MCP servers, skills
 
 ```
 openpcbot/
-ê¢âÅê¢ââ¬ê¢ââ¬ src/
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ index.ts          Entrypoint
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ bot.ts            Handler Telegram (texto, voz, foto, comandos, brain)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ agent.ts          Integracao Claude Agent SDK
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ ollama.ts         Cliente Ollama (chat, health, models)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ openrouter.ts     Cliente OpenRouter API
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ codex.ts          Runner Codex CLI
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ router.ts         Orquestrador (classifica + despacha)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ db.ts             SQLite (schema, queries, migrations)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ memory.ts         Memoria (save, search, decay)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ scheduler.ts      Cron task runner
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ voice.ts          STT (Groq) + TTS (ElevenLabs/Gradium)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ media.ts          Download de midia do Telegram
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ dashboard.ts      Servidor web dashboard
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ dashboard-html.ts UI do dashboard
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ slack.ts          Cliente Slack API
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ whatsapp.ts       Cliente WhatsApp
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ project-resolver.ts  Resolucao de projetos locais
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ config.ts         Leitor de .env (inclui VAULT_PATH)
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ logger.ts         Logger estruturado
-ê¢âÅê¢ââ¬ê¢ââ¬ agents/               Agentes especialistas
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ comms/            Email, Slack, WhatsApp
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ content/          YouTube, LinkedIn, conteudo
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ ops/              Calendario, billing, admin
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ research/         Pesquisa profunda
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ _template/        Template para novos agentes
-ê¢âÅê¢ââ¬ê¢ââ¬ skills/               Skills bundled
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ gmail/            Email
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ google-calendar/  Calendario
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ slack/            Slack
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ vault-setup/      Configurador interativo do vault
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ daily/            Standup matinal com contexto do vault
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ tldr/             Resumo de sessao salvo no vault
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ file-intel/       Processador de docs (Gemini/Claude/Ollama)
-ê¢âÅê¢ââ¬ê¢ââ¬ scripts/
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ process_files_with_gemini.py   Analisa pasta de arquivos
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ process_docs_to_obsidian.py    Converte docs em notas Obsidian
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ setup.ts          Wizard interativo de setup
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ status.ts         Health check
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ notify.sh         Envia mensagem Telegram via curl
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ wa-daemon.ts      WhatsApp daemon
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ agent-create.sh   Wizard de criacao de agentes
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ agent-service.sh  Instala agentes como servico systemd
-ê¢âÅê¢ââ¬ê¢ââ¬ vault-template/       Template de vault (inbox, daily, projects, research, archive)
-ê¢âÅê¢ââ¬ê¢ââ¬ docs/                 Docs de implementacao
-ê¢âÅê¢ââ¬ê¢ââ¬ store/                Runtime (DB, PID, sessoes WhatsApp)
-ê¢âÅê¢ââ¬ê¢ââ¬ workspace/uploads/    Downloads de midia (auto-cleanup 24h)
-ê¢ââê¢ââ¬ê¢ââ¬ outputs/              Saida do processamento de docs (gitignored)
+├── src/
+│   ├── index.ts          Entrypoint
+│   ├── bot.ts            Handler Telegram (texto, voz, foto, comandos, brain)
+│   ├── agent.ts          Integracao Claude Agent SDK
+│   ├── ollama.ts         Cliente Ollama (chat, health, models)
+│   ├── openrouter.ts     Cliente OpenRouter API
+│   ├── codex.ts          Runner Codex CLI
+│   ├── router.ts         Orquestrador (classifica + despacha)
+│   ├── db.ts             SQLite (schema, queries, migrations)
+│   ├── memory.ts         Memoria (save, search, decay)
+│   ├── scheduler.ts      Cron task runner
+│   ├── voice.ts          STT (Groq) + TTS (ElevenLabs/Gradium)
+│   ├── media.ts          Download de midia do Telegram
+│   ├── dashboard.ts      Servidor web dashboard
+│   ├── dashboard-html.ts UI do dashboard
+│   ├── slack.ts          Cliente Slack API
+│   ├── whatsapp.ts       Cliente WhatsApp
+│   ├── project-resolver.ts  Resolucao de projetos locais
+│   ├── config.ts         Leitor de .env (inclui VAULT_PATH)
+│   └── logger.ts         Logger estruturado
+├── agents/               Agentes especialistas
+│   ├── comms/            Email, Slack, WhatsApp
+│   ├── content/          YouTube, LinkedIn, conteudo
+│   ├── ops/              Calendario, billing, admin
+│   ├── research/         Pesquisa profunda
+│   └── _template/        Template para novos agentes
+├── skills/               Skills bundled
+│   ├── gmail/            Email
+│   ├── google-calendar/  Calendario
+│   ├── slack/            Slack
+│   ├── vault-setup/      Configurador interativo do vault
+│   ├── daily/            Standup matinal com contexto do vault
+│   ├── tldr/             Resumo de sessao salvo no vault
+│   └── file-intel/       Processador de docs (Gemini/Claude/Ollama)
+├── scripts/
+│   ├── process_files_with_gemini.py   Analisa pasta de arquivos
+│   ├── process_docs_to_obsidian.py    Converte docs em notas Obsidian
+│   ├── setup.ts          Wizard interativo de setup
+│   ├── status.ts         Health check
+│   ├── notify.sh         Envia mensagem Telegram via curl
+│   ├── wa-daemon.ts      WhatsApp daemon
+│   ├── agent-create.sh   Wizard de criacao de agentes
+│   └── agent-service.sh  Instala agentes como servico systemd
+├── vault-template/       Template de vault (inbox, daily, projects, research, archive)
+├── docs/                 Docs de implementacao
+├── store/                Runtime (DB, PID, sessoes WhatsApp)
+├── workspace/uploads/    Downloads de midia (auto-cleanup 24h)
+└── outputs/              Saida do processamento de docs (gitignored)
 ```
 
 ---
@@ -148,7 +148,7 @@ O OpenPCBot tem 4 agentes LLM integrados, cada um com capacidades diferentes:
 | Agente | Comando | Modelo | Capacidades | Custo |
 |--------|---------|--------|------------|-------|
 | **Ollama** | (default) ou `/ollama` | qwen3.5:35b-a3b | Chat direto, sem tools | Gratis (local) |
-| **Claude** | `/claude` | Opus/Sonnet/Haiku | Bash, files, web, MCP, skills ê¢â¬â acesso completo | Anthropic Max ou API key |
+| **Claude** | `/claude` | Opus/Sonnet/Haiku | Bash, files, web, MCP, skills — acesso completo | Anthropic Max ou API key |
 | **Codex** | `/codex` | GPT (OpenAI) | Coding agent, full-auto | OpenAI API key |
 | **OpenRouter** | `/openrouter` | deepseek-chat (configuravel) | Chat multi-modelo | OpenRouter API key |
 
@@ -185,12 +185,12 @@ Voce manda mensagem no Telegram
 Por padrao, cada mensagem precisa do prefixo `/claude`, `/ollama`, etc. Com o sticky mode, voce fixa um agente e todas as mensagens vao para ele ate desligar:
 
 ```
-/claude on       ê¢â¬â Fixa no Claude (todas as msgs vao pro Claude)
-/claude off      ê¢â¬â Desliga, volta pro padrao
+/claude on       — Fixa no Claude (todas as msgs vao pro Claude)
+/claude off      — Desliga, volta pro padrao
 
-/ollama on       ê¢â¬â Fixa no Ollama
-/codex on        ê¢â¬â Fixa no Codex
-/openrouter on   ê¢â¬â Fixa no OpenRouter
+/ollama on       — Fixa no Ollama
+/codex on        — Fixa no Codex
+/openrouter on   — Fixa no OpenRouter
 ```
 
 Qualquer `/agente off` desliga o modo sticky. So um agente pode estar fixado por vez -- ativar um desativa o anterior.
@@ -204,10 +204,10 @@ Reseta no restart do bot.
 Cada agente pode ter seu modelo alterado em tempo real:
 
 ```
-/model sonnet                              ê¢â¬â Claude (opus/sonnet/haiku)
-/ollama model qwen3.5:35b-a3b             ê¢â¬â Ollama (qualquer modelo instalado)
-/openrouter model deepseek/deepseek-chat   ê¢â¬â OpenRouter (qualquer modelo disponivel)
-/models                                    ê¢â¬â Mostra modelo ativo de cada agente
+/model sonnet                              — Claude (opus/sonnet/haiku)
+/ollama model qwen3.5:35b-a3b             — Ollama (qualquer modelo instalado)
+/openrouter model deepseek/deepseek-chat   — OpenRouter (qualquer modelo disponivel)
+/models                                    — Mostra modelo ativo de cada agente
 ```
 
 ### Orquestrador
@@ -251,13 +251,13 @@ bash scripts/agent-service.sh install comms
 ### Sessao e historico
 
 ```
-/newchat              ê¢â¬â Limpa sessao Claude, comeca do zero
-/respin               ê¢â¬â Recarrega ultimas 20 turns apos /newchat
-/ollama clear         ê¢â¬â Limpa historico Ollama
-/openrouter clear     ê¢â¬â Limpa historico OpenRouter
+/newchat              — Limpa sessao Claude, comeca do zero
+/respin               — Recarrega ultimas 20 turns apos /newchat
+/ollama clear         — Limpa historico Ollama
+/openrouter clear     — Limpa historico OpenRouter
 ```
 
-O Claude mantêÂ©m sessao persistente entre mensagens (context carry). Ollama e OpenRouter mantêÂ©m historico em memoria (reseta no restart do bot).
+O Claude mantém sessao persistente entre mensagens (context carry). Ollama e OpenRouter mantém historico em memoria (reseta no restart do bot).
 
 ---
 
@@ -341,12 +341,12 @@ O vault e uma pasta no seu computador (`~/vault/` por padrao) com subpastas orga
 
 ```
 ~/vault/
-ê¢âÅê¢ââ¬ê¢ââ¬ inbox/       Tudo entra aqui primeiro (notas, arquivos, docs)
-ê¢âÅê¢ââ¬ê¢ââ¬ daily/       Notas diarias automaticas (2026-03-17.md)
-ê¢âÅê¢ââ¬ê¢ââ¬ projects/    Uma pasta por projeto ativo
-ê¢âÅê¢ââ¬ê¢ââ¬ research/    Pesquisas e referencias
-ê¢âÅê¢ââ¬ê¢ââ¬ archive/     Coisas finalizadas (nunca deletar, so mover)
-ê¢ââê¢ââ¬ê¢ââ¬ memory.md    Log de sessoes (atualizado pelo /tldr)
+├── inbox/       Tudo entra aqui primeiro (notas, arquivos, docs)
+├── daily/       Notas diarias automaticas (2026-03-17.md)
+├── projects/    Uma pasta por projeto ativo
+├── research/    Pesquisas e referencias
+├── archive/     Coisas finalizadas (nunca deletar, so mover)
+└── memory.md    Log de sessoes (atualizado pelo /tldr)
 ```
 
 Voce nao precisa usar o app Obsidian. Funciona com qualquer editor ou so via bot.
@@ -455,15 +455,15 @@ python scripts/process_docs_to_obsidian.py ~/Documents/contratos ~/vault/inbox
 ```
 
 O processamento usa fallback automatico de LLM:
-1. **Gemini** (Google AI Studio, gratis) ê¢â¬â default, rapido
-2. **Claude CLI** ê¢â¬â se Gemini falhar (usa sua conta Claude)
-3. **Ollama local** ê¢â¬â se ambos falharem (gratis, mais lento)
+1. **Gemini** (Google AI Studio, gratis) — default, rapido
+2. **Claude CLI** — se Gemini falhar (usa sua conta Claude)
+3. **Ollama local** — se ambos falharem (gratis, mais lento)
 
 Formatos suportados: PDF, PPTX, XLSX, DOCX, CSV, JSON, XML, MD, TXT, PY, JS, HTML, CSS, e qualquer arquivo texto.
 
 Para cada arquivo processado, gera:
-- `<nome>_summary.md` ê¢â¬â resumo individual no formato Obsidian
-- `MASTER_SUMMARY.md` ê¢â¬â digest completo de todos os arquivos
+- `<nome>_summary.md` — resumo individual no formato Obsidian
+- `MASTER_SUMMARY.md` — digest completo de todos os arquivos
 
 A saida vai para `outputs/file_summaries/YYYY-MM-DD/`.
 
@@ -572,10 +572,10 @@ O bot Telegram e o unico requisito. Tudo mais e opcional.
 O Claude roda via Claude Code CLI, que usa sua conta Anthropic.
 
 1. Instala: `npm i -g @anthropic-ai/claude-code`
-2. Loga: `claude login` (Free, Pro ou Max ê¢â¬â qualquer plano funciona)
+2. Loga: `claude login` (Free, Pro ou Max — qualquer plano funciona)
 3. Testa: `claude "oi"` no terminal
 
-**Nenhuma variavel no `.env` necessaria** ê¢â¬â usa o login local. Se quiser pay-per-token:
+**Nenhuma variavel no `.env` necessaria** — usa o login local. Se quiser pay-per-token:
 ```
 ANTHROPIC_API_KEY=sk-ant-xxxxx
 ```
@@ -628,22 +628,22 @@ Agent de codificacao da OpenAI. Funciona em modo full-auto.
    OPENAI_API_KEY=sk-xxxxx
    ```
 
-### Gemini ê¢â¬â Google AI (gratis)
+### Gemini — Google AI (gratis)
 
 Usado para processamento de video e pelo `/file-intel` (analise de documentos).
 
 1. Vai em [aistudio.google.com](https://aistudio.google.com)
-2. Clica "Get API key" ê¢â¬â gratis, sem cartao
+2. Clica "Get API key" — gratis, sem cartao
 3. No `.env`:
    ```
    GOOGLE_API_KEY=AIzaSyxxxxxxx
    ```
 
-### Voz ê¢â¬â Input (Groq Whisper)
+### Voz — Input (Groq Whisper)
 
 Transcreve notas de voz enviadas no Telegram.
 
-1. Cria conta: [console.groq.com](https://console.groq.com) ê¢â¬â gratis, sem cartao
+1. Cria conta: [console.groq.com](https://console.groq.com) — gratis, sem cartao
 2. Gera API key
 3. No `.env`:
    ```
@@ -652,7 +652,7 @@ Transcreve notas de voz enviadas no Telegram.
 
 Modelo usado: `whisper-large-v3`. Sem esta key, notas de voz sao ignoradas.
 
-### Voz ê¢â¬â Output (ElevenLabs)
+### Voz — Output (ElevenLabs)
 
 Converte respostas do bot em audio. Pode clonar sua propria voz.
 
@@ -686,7 +686,7 @@ Painel web com metricas, tarefas, memoria, custos e chat em tempo real.
    DASHBOARD_PORT=3141
    ```
 3. Rebuild e restart
-4. No Telegram: `/dashboard` ê¢â¬â o bot te manda o link
+4. No Telegram: `/dashboard` — o bot te manda o link
 
 **Acesso remoto (opcional):** use Cloudflare Tunnel. Ver detalhes em [CLAUDECLAW_GUIDE.md](./CLAUDECLAW_GUIDE.md#step-5-optional--access-from-your-phone-anywhere).
 
@@ -694,15 +694,15 @@ Painel web com metricas, tarefas, memoria, custos e chat em tempo real.
 
 Le e envia mensagens no Slack pela sua conta.
 
-1. Vai em [api.slack.com/apps](https://api.slack.com/apps) ê¢â â **Create New App** ê¢â â **From scratch**
+1. Vai em [api.slack.com/apps](https://api.slack.com/apps) → **Create New App** → **From scratch**
 2. Nome: qualquer um. Workspace: o seu.
-3. **OAuth & Permissions** ê¢â â **User Token Scopes** (nao Bot Token!) ê¢â¬â adiciona:
+3. **OAuth & Permissions** → **User Token Scopes** (nao Bot Token!) — adiciona:
    - `channels:history`, `channels:read`, `chat:write`
    - `groups:history`, `groups:read`
    - `im:history`, `im:read`
    - `mpim:history`, `mpim:read`
    - `search:read`, `users:read`
-4. **Install to Workspace** ê¢â â **Allow**
+4. **Install to Workspace** → **Allow**
 5. Copia o **User OAuth Token** (comeca com `xoxp-`)
 6. No `.env`:
    ```
@@ -719,8 +719,8 @@ Usa sua conta WhatsApp existente via Linked Devices. Sem API key.
    ```bash
    npx tsx scripts/wa-daemon.ts
    ```
-2. Escaneia o QR code no WhatsApp ê¢â â Settings ê¢â â Linked Devices
-3. Sessao salva em `store/waweb/` ê¢â¬â so escaneia uma vez
+2. Escaneia o QR code no WhatsApp → Settings → Linked Devices
+3. Sessao salva em `store/waweb/` — so escaneia uma vez
 
 No Telegram: `/wa` lista chats. Numero para abrir, `r texto` para responder.
 
@@ -860,11 +860,11 @@ Auditoria completa em [docs/security-performance-audit.md](./docs/security-perfo
 
 ### Notas de seguranca para uso
 
-- **Configure `ALLOWED_CHAT_ID` imediatamente** ê¢â¬â sem ele, qualquer usuario Telegram pode usar o bot
-- O bot roda com acesso total a maquina (bash, files, rede) ê¢â¬â rode somente na sua maquina pessoal
-- O dashboard expoe metricas e permite chat ê¢â¬â proteja o token
-- O WA daemon roda em localhost:4242 sem auth ê¢â¬â seguro se so voce tem acesso a maquina
-- `notify.sh` pode ser chamado pelo Claude ê¢â¬â prompt injection via conteudo externo (paginas web, arquivos) poderia enviar mensagens inesperadas
+- **Configure `ALLOWED_CHAT_ID` imediatamente** — sem ele, qualquer usuario Telegram pode usar o bot
+- O bot roda com acesso total a maquina (bash, files, rede) — rode somente na sua maquina pessoal
+- O dashboard expoe metricas e permite chat — proteja o token
+- O WA daemon roda em localhost:4242 sem auth — seguro se so voce tem acesso a maquina
+- `notify.sh` pode ser chamado pelo Claude — prompt injection via conteudo externo (paginas web, arquivos) poderia enviar mensagens inesperadas
 
 ---
 
@@ -878,7 +878,3 @@ Auditoria completa em [docs/security-performance-audit.md](./docs/security-perfo
 ## Licenca
 
 MIT
-
----
-
-Projeto  - ARCKHÉe

@@ -24,13 +24,13 @@ Duas formas de transcrever um vídeo de post do Skool. Escolha pelo que o usuár
 ## Carregar env
 
 ```bash
-set -a; . /home/nmaldaner/projetos/openpcbot/.env; set +a
+set -a; . /home/nmaldaner/projetos/arckhe-openpcbot/.env; set +a
 ```
 
 ## Step — Engine Gemini (default)
 
 ```bash
-bash /home/nmaldaner/projetos/openpcbot/skills/skool-transcribe/transcribe-gemini.sh \
+bash /home/nmaldaner/projetos/arckhe-openpcbot/skills/skool-transcribe/transcribe-gemini.sh \
   "<url-skool>" \
   [arquivo-saida.md]
 ```
@@ -40,7 +40,7 @@ Saída: markdown com resumo + tópicos + transcriçêo com timestamps.
 ## Step — Engine ARCKHÉVOX (local Whisper GPU)
 
 ```bash
-bash /home/nmaldaner/projetos/openpcbot/skills/skool-transcribe/transcribe-vox.sh \
+bash /home/nmaldaner/projetos/arckhe-openpcbot/skills/skool-transcribe/transcribe-vox.sh \
   "<url-skool>" \
   [arquivo-saida.txt] \
   [--model large-v3] \
@@ -59,7 +59,7 @@ curl -s http://localhost:8010/api/system/status >/dev/null && echo OK || sudo sy
 Reusa o pipeline do pp-cli (`posts dub`): Skool → MP4 → upload pro vox → dubbing → MP4 dublado.
 
 ```bash
-bash /home/nmaldaner/projetos/openpcbot/skills/skool-transcribe/dub-vox.sh \
+bash /home/nmaldaner/projetos/arckhe-openpcbot/skills/skool-transcribe/dub-vox.sh \
   "<url-skool>" \
   [out.mp4] \
   [--tgt pt] \

@@ -6,7 +6,7 @@
 #   dub-vox.sh resume <job-id> [out.mp4]
 set -euo pipefail
 
-ENV_FILE="/home/nmaldaner/projetos/openpcbot/.env"
+ENV_FILE="/home/nmaldaner/projetos/arckhe-openpcbot/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 : "${SKOOL_COOKIE:?Defina SKOOL_COOKIE no .env}"
 

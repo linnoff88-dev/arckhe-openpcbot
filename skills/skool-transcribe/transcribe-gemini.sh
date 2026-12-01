@@ -6,7 +6,7 @@ set -euo pipefail
 URL="${1:?Uso: transcribe-gemini.sh <url-skool> [out.md]}"
 OUT="${2:-transcript-$(date +%Y%m%d-%H%M%S).md}"
 
-ENV_FILE="/home/nmaldaner/projetos/openpcbot/.env"
+ENV_FILE="/home/nmaldaner/projetos/arckhe-openpcbot/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 
 : "${SKOOL_COOKIE:?Defina SKOOL_COOKIE no .env}"

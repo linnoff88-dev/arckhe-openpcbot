@@ -13,7 +13,7 @@
 #   ping
 set -euo pipefail
 
-ENV_FILE="/home/nmaldaner/projetos/openpcbot/.env"
+ENV_FILE="/home/nmaldaner/projetos/arckhe-openpcbot/.env"
 [ -f "$ENV_FILE" ] && { set -a; . "$ENV_FILE"; set +a; }
 VOX="${ARCKHÉVOX_URL:-http://localhost:8010}"
 

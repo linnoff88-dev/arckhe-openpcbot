@@ -5,7 +5,7 @@ description: Envia jobs (transcrever, baixar, dublar, cortar) pro ARCKHÉVOX loc
 
 # ARCKHÉVOX bridge
 
-Wrapper único: `bash /home/nmaldaner/projetos/openpcbot/skills/ARCKHÉvox/vox.sh <subcmd> ...`
+Wrapper único: `bash /home/nmaldaner/projetos/arckhe-openpcbot/skills/ARCKHÉvox/vox.sh <subcmd> ...`
 
 API em `http://localhost:8010`. Fila do vox é **serial FIFO** (1 job por vez), entêo o bot só dispara, recebe `job_id`, e o usuário pode mandar outras URLs — elas enfileiram sozinhas. Sempre devolva o `job_id` pro usuário.
 

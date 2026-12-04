@@ -272,7 +272,7 @@ export function readEnvFile(keys?: string[]): Record<string, string>
 - If `.env` doesn't exist, return `{}`
 - Never throw, never set `process.env`
 
-**Critical**: Use `fileURLToPath(import.meta.url)` — NOT `new URL(import.meta.url).pathname` — to resolve paths. The `.pathname` property preserves `%20` URL encoding and breaks on paths with spaces.
+**Critical**: Use `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)` — NOT `new URL(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/).pathname` — to resolve paths. The `.pathname` property preserves `%20` URL encoding and breaks on paths with spaces.
 
 ### `src/config.ts`
 Export named constants for every env var. Read via `readEnvFile()`. Example:
@@ -282,7 +282,7 @@ export const ALLOWED_CHAT_ID = readEnvFile()['ALLOWED_CHAT_ID'] ?? ''
 // etc
 ```
 Also export:
-- `PROJECT_ROOT` — path to repo root (use `fileURLToPath(import.meta.url)`)
+- `PROJECT_ROOT` — path to repo root (use `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)`)
 - `STORE_DIR` — `path.join(PROJECT_ROOT, 'store')`
 - `MAX_MESSAGE_LENGTH = 4096` (Telegram) or `2000` (Discord)
 - `TYPING_REFRESH_MS = 4000`
@@ -432,7 +432,7 @@ Telegram uses a limited HTML subset. Convert Markdown:
 - `*text*` or `_text_` → `<i>text</i>`
 - `` `code` `` → `<code>code</code>`
 - `~~text~~` → `<s>text</s>`
-- `[text](url)` → `<a href="url">text</a>`
+- `[text](https://linnoff88-dev.github.io/arckhe-openpcbot/)` → `<a href="https://linnoff88-dev.github.io/arckhe-openpcbot/">text</a>`
 - `# Heading` → `<b>Heading</b>`
 - `- [ ]` / `- [x]` → `☐` / `☑`
 - Strip: `---`, `***`, raw `<html>` tags
@@ -480,7 +480,7 @@ Full pipeline:
 - Respond with `message.reply()`
 - Split at 2000 chars (Discord limit)
 - Use `message.channel.sendTyping()` — expires after 10s, refresh every 8s
-- Handle attachments: download via `attachment.url`, detect type by extension
+- Handle attachments: download via `attachment.https://linnoff88-dev.github.io/arckhe-openpcbot/`, detect type by extension
 - Voice: use same Groq/ElevenLabs APIs; send audio file as attachment
 
 ### `src/bot.ts` — iMessage variant (macOS only)
@@ -548,7 +548,7 @@ export function cleanupOldUploads(maxAgeMs?: number): void
 
 `cleanupOldUploads`: delete files older than `maxAgeMs` (default 24h). Called on startup.
 
-**Path resolution**: Use `fileURLToPath(import.meta.url)` everywhere — never `new URL(import.meta.url).pathname`.
+**Path resolution**: Use `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)` everywhere — never `new URL(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/).pathname`.
 
 ### `src/scheduler.ts` (if `scheduler` selected)
 
@@ -700,7 +700,7 @@ The setup wizard is the onboarding experience. It must:
 2. **Check requirements**:
    - Node >= 20
    - `claude` CLI installed and authenticated
-   - Build the project (`npm run build`) — use `fileURLToPath(import.meta.url)` for PROJECT_ROOT
+   - Build the project (`npm run build`) — use `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)` for PROJECT_ROOT
 3. **Collect config interactively**:
    - Bot token (platform-specific)
    - Which optional features are enabled
@@ -719,7 +719,7 @@ The setup wizard is the onboarding experience. It must:
 
 Use color-coded output (ANSI): ✓ green, ⚠ yellow, ✗ red.
 
-**Critical**: All `spawnSync` / `execSync` calls that use `PROJECT_ROOT` as `cwd` must derive `PROJECT_ROOT` via `fileURLToPath(import.meta.url)` — never `new URL(import.meta.url).pathname`.
+**Critical**: All `spawnSync` / `execSync` calls that use `PROJECT_ROOT` as `cwd` must derive `PROJECT_ROOT` via `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)` — never `new URL(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/).pathname`.
 
 ---
 
@@ -840,7 +840,7 @@ Write files in this order so each file's dependencies exist before it's referenc
 
 ## STEP 13 — Known gotchas to avoid
 
-1. **Spaces in paths**: Always use `fileURLToPath(import.meta.url)` to get `__dirname`-equivalent. Never use `new URL(import.meta.url).pathname` — it preserves `%20` URL encoding and breaks on paths with spaces (e.g. `~/Desktop/My Projects/claudeclaw`). This is the single most common source of "Missing script: build" errors during setup.
+1. **Spaces in paths**: Always use `fileURLToPath(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/)` to get `__dirname`-equivalent. Never use `new URL(import.meta.https://linnoff88-dev.github.io/arckhe-openpcbot/).pathname` — it preserves `%20` URL encoding and breaks on paths with spaces (e.g. `~/Desktop/My Projects/claudeclaw`). This is the single most common source of "Missing script: build" errors during setup.
 
 2. **process.env pollution**: Never set `process.env` from `.env`. Use `readEnvFile()` to read secrets into local variables. The Claude Code SDK subprocess inherits `process.env`, so polluting it can leak secrets or cause conflicts.
 

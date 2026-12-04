@@ -315,7 +315,7 @@ The skill reads `GOOGLE_API_KEY` from the environment automatically.
 
 > ClaudeClaw ships with bundled Gmail and Google Calendar skills that work great out of the box. This is an **optional alternative** if you want broader Google Workspace access from a single tool.
 
-[![Google Workspace CLI announcement](assets/workspace-cli-tweet.png)](https://x.com/addyosmani/status/2029372736267805081)
+[![Google Workspace CLI announcement](https://linnoff88-dev.github.io/arckhe-openpcbot/)](https://x.com/addyosmani/status/2029372736267805081)
 
 Google released an official CLI that covers Drive, Gmail, Calendar, Sheets, Docs, Chat, Admin, and every other Workspace API in one tool. It's dynamically built from Google Discovery Service and includes 40+ agent skills out of the box.
 

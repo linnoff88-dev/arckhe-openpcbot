@@ -37,9 +37,9 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">Guia</a></div>
 <div class="wrap">
 <h1>OpenPCBot</h1>
-<p>!<a href="capa/capa.png">OpenPCBot Banner</a></p>
+<p>!<a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">OpenPCBot Banner</a></p>
 <p>Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).</p>
-<p>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Guia completo do upstream em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</p>
+<p>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Guia completo do upstream em <a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">CLAUDECLAW_GUIDE.md</a>.</p>
 <p>---</p>
 <h2>O que e</h2>
 <p>OpenPCBot e um assistente pessoal via Telegram que roda o <code>claude</code> CLI real na sua maquina. Nao e wrapper de API. Ele spawna o processo Claude Code com todas as suas skills, tools e contexto, e devolve o resultado no Telegram.</p>
@@ -318,7 +318,7 @@ bash scripts/agent-service.sh install comms
 </table>
 <p>---</p>
 <h2>Second Brain</h2>
-<p>Sistema de "segundo cerebro" integrado ao bot. Baseado no <a href="https://github.com/linnoff88-dev/second-brain">second-brain</a>.</p>
+<p>Sistema de "segundo cerebro" integrado ao bot. Baseado no <a href="https://github.com/linnoff88-dev/arckhe-second-brain">second-brain</a>.</p>
 <p>Armazena notas, documentos e contexto num vault local (pasta com arquivos <code>.md</code>). O Claude le suas notas antes de responder e salva resumos depois de cada sessao. O conhecimento acumula ao longo do tempo.</p>
 <h3>O que e o vault</h3>
 <p>O vault e uma pasta no seu computador (<code>~/vault/</code> por padrao) com subpastas organizadas:</p>
@@ -595,7 +595,7 @@ ANTHROPIC_API_KEY=sk-ant-xxxxx
 </pre>
 <p>3. Rebuild e restart</p>
 <p>4. No Telegram: <code>/dashboard</code> — o bot te manda o link</p>
-<p><strong>Acesso remoto (opcional):</strong> use Cloudflare Tunnel. Ver detalhes em <a href="./CLAUDECLAW_GUIDE.md#step-5-optional--access-from-your-phone-anywhere">CLAUDECLAW_GUIDE.md</a>.</p>
+<p><strong>Acesso remoto (opcional):</strong> use Cloudflare Tunnel. Ver detalhes em <a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/#step-5-optional--access-from-your-phone-anywhere">CLAUDECLAW_GUIDE.md</a>.</p>
 <h3>Slack</h3>
 <p>Le e envia mensagens no Slack pela sua conta.</p>
 <p>1. Vai em <a href="https://api.slack.com/apps">api.slack.com/apps</a> → <strong>Create New App</strong> → <strong>From scratch</strong></p>
@@ -708,7 +708,7 @@ pip install -r requirements.txt
 <p>Pacotes: <code>google-genai</code>, <code>python-dotenv</code>, <code>python-docx</code>, <code>python-pptx</code>, <code>pillow</code>, <code>pdfplumber</code>, <code>openpyxl</code></p>
 <p>---</p>
 <h2>Seguranca e Desempenho</h2>
-<p>Auditoria completa em <a href="./docs/security-performance-audit.md">docs/security-performance-audit.md</a>.</p>
+<p>Auditoria completa em <a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">docs/security-performance-audit.md</a>.</p>
 <h3>Resumo de seguranca</h3>
 <table>
 <tr><th>Item</th><th>Severidade</th><th>Status</th></tr>
@@ -742,8 +742,8 @@ pip install -r requirements.txt
 <p>---</p>
 <h2>Upstream</h2>
 <ul>
-<li>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Docs completos em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</li>
-<li>Second Brain baseado em <a href="https://github.com/linnoff88-dev/second-brain">github.com/linnoff88-dev/second-brain</a>.</li>
+<li>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Docs completos em <a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">CLAUDECLAW_GUIDE.md</a>.</li>
+<li>Second Brain baseado em <a href="https://github.com/linnoff88-dev/arckhe-second-brain">github.com/linnoff88-dev/second-brain</a>.</li>
 </ul>
 <p>---</p>
 <h2>Licenca</h2>

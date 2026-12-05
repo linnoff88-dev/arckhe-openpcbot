@@ -1,71 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-openpcbot — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-openpcbot/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-openpcbot</h1><p>Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">Guia</a></div>
-<div class="wrap">
-<h1>OpenPCBot</h1>
-<p>!<a href="capa/capa.png">OpenPCBot Banner</a></p>
-<p>Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).</p>
-<p>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Guia completo do upstream em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</p>
-<p>---</p>
-<h2>O que e</h2>
-<p>OpenPCBot e um assistente pessoal via Telegram que roda o <code>claude</code> CLI real na sua maquina. Nao e wrapper de API. Ele spawna o processo Claude Code com todas as suas skills, tools e contexto, e devolve o resultado no Telegram.</p>
-<p>Alem do Claude, integra Ollama (local, gratis), OpenRouter (multi-modelo), e Codex (OpenAI) como agentes alternativos, com um orquestrador que classifica e despacha mensagens automaticamente.</p>
-<p>Inclui um sistema de "segundo cerebro" que armazena notas, documentos e contexto num vault local, permitindo que o bot acumule conhecimento sobre voce e seus projetos ao longo do tempo.</p>
-<p>---</p>
-<h2>Stack</h2>
-<table>
-<tr><th>Componente</th><th>Tecnologia</th></tr>
-<tr><th>Runtime</th><th>Node.js 20+ / TypeScript</th></tr>
-<tr><th>Bot</th><th>grammy (Telegram Bot API)</th></tr>
-<tr><th>Agente principal</th><th>Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`)</th></tr>
-<tr><th>LLM local</th><th>Ollama (qwen3.5:35b-a3b / qwen2.5:14b)</th></tr>
-<tr><th>Multi-modelo</th><th>OpenRouter API</th></tr>
-<tr><th>Coding agent</th><th>Codex CLI (OpenAI)</th></tr>
-<tr><th>Database</th><th>SQLite (WAL mode) com FTS5</th></tr>
-<tr><th>Dashboard</th><th>Hono + Tailwind + Chart.js (porta 3141)</th></tr>
-<tr><th>Voice STT</th><th>Groq Whisper</th></tr>
-<tr><th>Voice TTS</th><th>ElevenLabs / Gradium / macOS say</th></tr>
-<tr><th>Second Brain</th><th>Vault local (.md) + Gemini/Claude/Ollama para processamento</th></tr>
-<tr><th>Google Workspace</th><th>gws CLI (`@googleworkspace/cli`) — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube</th></tr>
-<tr><th>Servico</th><th>systemd user service</th></tr>
-</table>
-<p>---</p>
-<h2>Arquitetura</h2>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-openpcbot — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-openpcbot/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-openpcbot</h1><p>Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-openpcbot/guia/">Guia</a></div> <div class="wrap"> <h1>OpenPCBot</h1> <p>!<a href="capa/capa.png">OpenPCBot Banner</a></p> <p>Bot Telegram pessoal rodando Claude Code CLI na maquina local, com sistema multi-agente (Ollama, Codex, OpenRouter), orquestrador inteligente, e segundo cerebro (vault de notas).</p> <p>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Guia completo do upstream em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</p> <p>---</p> <h2>O que e</h2> <p>OpenPCBot e um assistente pessoal via Telegram que roda o <code>claude</code> CLI real na sua maquina. Nao e wrapper de API. Ele spawna o processo Claude Code com todas as suas skills, tools e contexto, e devolve o resultado no Telegram.</p> <p>Alem do Claude, integra Ollama (local, gratis), OpenRouter (multi-modelo), e Codex (OpenAI) como agentes alternativos, com um orquestrador que classifica e despacha mensagens automaticamente.</p> <p>Inclui um sistema de "segundo cerebro" que armazena notas, documentos e contexto num vault local, permitindo que o bot acumule conhecimento sobre voce e seus projetos ao longo do tempo.</p> <p>---</p> <h2>Stack</h2> <table> <tr><th>Componente</th><th>Tecnologia</th></tr> <tr><th>Runtime</th><th>Node.js 20+ / TypeScript</th></tr> <tr><th>Bot</th><th>grammy (Telegram Bot API)</th></tr> <tr><th>Agente principal</th><th>Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`)</th></tr> <tr><th>LLM local</th><th>Ollama (qwen3.5:35b-a3b / qwen2.5:14b)</th></tr> <tr><th>Multi-modelo</th><th>OpenRouter API</th></tr> <tr><th>Coding agent</th><th>Codex CLI (OpenAI)</th></tr> <tr><th>Database</th><th>SQLite (WAL mode) com FTS5</th></tr> <tr><th>Dashboard</th><th>Hono + Tailwind + Chart.js (porta 3141)</th></tr> <tr><th>Voice STT</th><th>Groq Whisper</th></tr> <tr><th>Voice TTS</th><th>ElevenLabs / Gradium / macOS say</th></tr> <tr><th>Second Brain</th><th>Vault local (.md) + Gemini/Claude/Ollama para processamento</th></tr> <tr><th>Google Workspace</th><th>gws CLI (`@googleworkspace/cli`) — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube</th></tr> <tr><th>Servico</th><th>systemd user service</th></tr> </table> <p>---</p> <h2>Arquitetura</h2> <pre>
 Telegram
   |
   |-- /claude &lt;msg&gt;     -&gt; Claude Agent SDK (tools completas)
@@ -80,32 +44,7 @@ Telegram
        |-- &quot;guarda isso: ...&quot;  -&gt; Detecta trigger, salva no vault
        |-- [/orq OFF]          -&gt; Ollama responde direto (default)
        +-- [/orq ON]           -&gt; Orquestrador classifica e despacha
-</pre>
-<p>O Claude tem acesso completo: bash, file system, web search, MCP servers, skills. Os outros agentes sao mais leves e baratos para tarefas simples.</p>
-<p>---</p>
-<h2>Funcionalidades</h2>
-<ul>
-<li><strong>Texto, voz, fotos, documentos, videos</strong> via Telegram</li>
-<li><strong>Sistema multi-agente</strong> com 4 backends (Claude, Ollama, Codex, OpenRouter)</li>
-<li><strong>Orquestrador</strong> que classifica mensagens e roteia para o agente certo</li>
-<li><strong>Memoria persistente</strong> com SQLite FTS5, salience decay, e context injection</li>
-<li><strong>Sessoes persistentes</strong> via Claude Code session resumption</li>
-<li><strong>Tarefas agendadas</strong> com cron (scheduler interno)</li>
-<li><strong>Dashboard web</strong> com metricas, memoria, saude, custos, chat em tempo real</li>
-<li><strong>WhatsApp bridge</strong> via wa-daemon (linked devices, sem API key)</li>
-<li><strong>Slack integration</strong> com User OAuth Token</li>
-<li><strong>Envio de arquivos</strong> de volta para o Telegram (PDF, imagens, etc.)</li>
-<li><strong>Skills auto-loaded</strong> de <code>~/.claude/skills/</code></li>
-<li><strong>Agentes especialistas</strong> (comms, content, ops, research) com contexto isolado</li>
-<li><strong>Obsidian auto-injection</strong> de tarefas abertas para agentes</li>
-<li><strong>Hive mind</strong> para logs cross-agent</li>
-<li><strong>Project resolver</strong> para navegacao entre projetos locais</li>
-<li><strong>Second Brain</strong> — vault de notas com comandos /brain, /daily, /tldr e triggers naturais</li>
-<li><strong>Google Workspace</strong> — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube via gws CLI</li>
-</ul>
-<p>---</p>
-<h2>Estrutura</h2>
-<pre>
+</pre> <p>O Claude tem acesso completo: bash, file system, web search, MCP servers, skills. Os outros agentes sao mais leves e baratos para tarefas simples.</p> <p>---</p> <h2>Funcionalidades</h2> <ul> <li><strong>Texto, voz, fotos, documentos, videos</strong> via Telegram</li> <li><strong>Sistema multi-agente</strong> com 4 backends (Claude, Ollama, Codex, OpenRouter)</li> <li><strong>Orquestrador</strong> que classifica mensagens e roteia para o agente certo</li> <li><strong>Memoria persistente</strong> com SQLite FTS5, salience decay, e context injection</li> <li><strong>Sessoes persistentes</strong> via Claude Code session resumption</li> <li><strong>Tarefas agendadas</strong> com cron (scheduler interno)</li> <li><strong>Dashboard web</strong> com metricas, memoria, saude, custos, chat em tempo real</li> <li><strong>WhatsApp bridge</strong> via wa-daemon (linked devices, sem API key)</li> <li><strong>Slack integration</strong> com User OAuth Token</li> <li><strong>Envio de arquivos</strong> de volta para o Telegram (PDF, imagens, etc.)</li> <li><strong>Skills auto-loaded</strong> de <code>~/.claude/skills/</code></li> <li><strong>Agentes especialistas</strong> (comms, content, ops, research) com contexto isolado</li> <li><strong>Obsidian auto-injection</strong> de tarefas abertas para agentes</li> <li><strong>Hive mind</strong> para logs cross-agent</li> <li><strong>Project resolver</strong> para navegacao entre projetos locais</li> <li><strong>Second Brain</strong> — vault de notas com comandos /brain, /daily, /tldr e triggers naturais</li> <li><strong>Google Workspace</strong> — Gmail, Calendar, Drive, Docs, Sheets, Tasks, YouTube via gws CLI</li> </ul> <p>---</p> <h2>Estrutura</h2> <pre>
 openpcbot/
 ├── src/
 │   ├── index.ts          Entrypoint
@@ -155,21 +94,7 @@ openpcbot/
 ├── store/                Runtime (DB, PID, sessoes WhatsApp)
 ├── workspace/uploads/    Downloads de midia (auto-cleanup 24h)
 └── outputs/              Saida do processamento de docs (gitignored)
-</pre>
-<p>---</p>
-<h2>Sistema de Agentes</h2>
-<p>O OpenPCBot tem 4 agentes LLM integrados, cada um com capacidades diferentes:</p>
-<h3>Agentes built-in</h3>
-<table>
-<tr><th>Agente</th><th>Comando</th><th>Modelo</th><th>Capacidades</th><th>Custo</th></tr>
-<tr><th>**Ollama**</th><th>(default) ou `/ollama`</th><th>qwen3.5:35b-a3b</th><th>Chat direto, sem tools</th><th>Gratis (local)</th></tr>
-<tr><th>**Claude**</th><th>`/claude`</th><th>Opus/Sonnet/Haiku</th><th>Bash, files, web, MCP, skills — acesso completo</th><th>Anthropic Max ou API key</th></tr>
-<tr><th>**Codex**</th><th>`/codex`</th><th>GPT (OpenAI)</th><th>Coding agent, full-auto</th><th>OpenAI API key</th></tr>
-<tr><th>**OpenRouter**</th><th>`/openrouter`</th><th>deepseek-chat (configuravel)</th><th>Chat multi-modelo</th><th>OpenRouter API key</th></tr>
-</table>
-<p><strong>Por padrao</strong>, mensagens sem comando vao para o Ollama (gratis, local). Para tarefas que precisam de ferramentas (editar arquivos, rodar comandos, pesquisar web), use <code>/claude</code>.</p>
-<h3>Como funciona</h3>
-<pre>
+</pre> <p>---</p> <h2>Sistema de Agentes</h2> <p>O OpenPCBot tem 4 agentes LLM integrados, cada um com capacidades diferentes:</p> <h3>Agentes built-in</h3> <table> <tr><th>Agente</th><th>Comando</th><th>Modelo</th><th>Capacidades</th><th>Custo</th></tr> <tr><th>**Ollama**</th><th>(default) ou `/ollama`</th><th>qwen3.5:35b-a3b</th><th>Chat direto, sem tools</th><th>Gratis (local)</th></tr> <tr><th>**Claude**</th><th>`/claude`</th><th>Opus/Sonnet/Haiku</th><th>Bash, files, web, MCP, skills — acesso completo</th><th>Anthropic Max ou API key</th></tr> <tr><th>**Codex**</th><th>`/codex`</th><th>GPT (OpenAI)</th><th>Coding agent, full-auto</th><th>OpenAI API key</th></tr> <tr><th>**OpenRouter**</th><th>`/openrouter`</th><th>deepseek-chat (configuravel)</th><th>Chat multi-modelo</th><th>OpenRouter API key</th></tr> </table> <p><strong>Por padrao</strong>, mensagens sem comando vao para o Ollama (gratis, local). Para tarefas que precisam de ferramentas (editar arquivos, rodar comandos, pesquisar web), use <code>/claude</code>.</p> <h3>Como funciona</h3> <pre>
 Voce manda mensagem no Telegram
   |
   |-- Tem /comando?
@@ -191,54 +116,19 @@ Voce manda mensagem no Telegram
         |
         +-- Default (nenhum dos acima):
               -&gt; Ollama responde direto (gratis)
-</pre>
-<h3>Sticky Mode (modo fixo)</h3>
-<p>Por padrao, cada mensagem precisa do prefixo <code>/claude</code>, <code>/ollama</code>, etc. Com o sticky mode, voce fixa um agente e todas as mensagens vao para ele ate desligar:</p>
-<pre>
+</pre> <h3>Sticky Mode (modo fixo)</h3> <p>Por padrao, cada mensagem precisa do prefixo <code>/claude</code>, <code>/ollama</code>, etc. Com o sticky mode, voce fixa um agente e todas as mensagens vao para ele ate desligar:</p> <pre>
 /claude on       — Fixa no Claude (todas as msgs vao pro Claude)
 /claude off      — Desliga, volta pro padrao
 
 /ollama on       — Fixa no Ollama
 /codex on        — Fixa no Codex
 /openrouter on   — Fixa no OpenRouter
-</pre>
-<p>Qualquer <code>/agente off</code> desliga o modo sticky. So um agente pode estar fixado por vez -- ativar um desativa o anterior.</p>
-<p>O sticky mode tem prioridade sobre o orquestrador. Se <code>/claude on</code> esta ativo, o <code>/orq</code> e ignorado.</p>
-<p>Reseta no restart do bot.</p>
-<h3>Trocar modelos</h3>
-<p>Cada agente pode ter seu modelo alterado em tempo real:</p>
-<pre>
+</pre> <p>Qualquer <code>/agente off</code> desliga o modo sticky. So um agente pode estar fixado por vez -- ativar um desativa o anterior.</p> <p>O sticky mode tem prioridade sobre o orquestrador. Se <code>/claude on</code> esta ativo, o <code>/orq</code> e ignorado.</p> <p>Reseta no restart do bot.</p> <h3>Trocar modelos</h3> <p>Cada agente pode ter seu modelo alterado em tempo real:</p> <pre>
 /model sonnet                              — Claude (opus/sonnet/haiku)
 /ollama model qwen3.5:35b-a3b             — Ollama (qualquer modelo instalado)
 /openrouter model deepseek/deepseek-chat   — OpenRouter (qualquer modelo disponivel)
 /models                                    — Mostra modelo ativo de cada agente
-</pre>
-<h3>Orquestrador</h3>
-<p>O orquestrador e um roteador automatico. Quando ligado (<code>/orq</code>), um modelo leve (qwen2.5:14b) analisa cada mensagem e decide:</p>
-<ul>
-<li>Se e uma pergunta simples -> responde direto (Ollama, gratis)</li>
-<li>Se precisa de ferramentas -> despacha para o Claude ou outro agente</li>
-</ul>
-<p>Desligado por padrao. Liga/desliga com <code>/orq</code>.</p>
-<h3>Agentes especialistas</h3>
-<p>Alem dos agentes built-in, o OpenPCBot suporta agentes dedicados, cada um com seu proprio bot Telegram, personalidade e contexto isolado:</p>
-<table>
-<tr><th>Agente</th><th>Foco</th><th>Modelo default</th></tr>
-<tr><th>**Comms**</th><th>Email, Slack, WhatsApp, DMs</th><th>Sonnet</th></tr>
-<tr><th>**Content**</th><th>YouTube, LinkedIn, content calendar</th><th>Sonnet</th></tr>
-<tr><th>**Ops**</th><th>Calendario, billing, admin, tasks</th><th>Sonnet</th></tr>
-<tr><th>**Research**</th><th>Pesquisa web, competitive intel</th><th>Sonnet</th></tr>
-</table>
-<p>Cada agente especialista:</p>
-<ul>
-<li>Tem seu proprio bot Telegram (token separado)</li>
-<li>Roda em processo Node.js independente</li>
-<li>Tem sua propria janela de contexto de 1M tokens</li>
-<li>Tem <code>CLAUDE.md</code> personalizado para o papel</li>
-<li>Compartilha o mesmo banco SQLite, skills e <code>.env</code></li>
-<li>Loga acoes na tabela <code>hive_mind</code> (visivel por todos os agentes)</li>
-</ul>
-<pre>
+</pre> <h3>Orquestrador</h3> <p>O orquestrador e um roteador automatico. Quando ligado (<code>/orq</code>), um modelo leve (qwen2.5:14b) analisa cada mensagem e decide:</p> <ul> <li>Se e uma pergunta simples -> responde direto (Ollama, gratis)</li> <li>Se precisa de ferramentas -> despacha para o Claude ou outro agente</li> </ul> <p>Desligado por padrao. Liga/desliga com <code>/orq</code>.</p> <h3>Agentes especialistas</h3> <p>Alem dos agentes built-in, o OpenPCBot suporta agentes dedicados, cada um com seu proprio bot Telegram, personalidade e contexto isolado:</p> <table> <tr><th>Agente</th><th>Foco</th><th>Modelo default</th></tr> <tr><th>**Comms**</th><th>Email, Slack, WhatsApp, DMs</th><th>Sonnet</th></tr> <tr><th>**Content**</th><th>YouTube, LinkedIn, content calendar</th><th>Sonnet</th></tr> <tr><th>**Ops**</th><th>Calendario, billing, admin, tasks</th><th>Sonnet</th></tr> <tr><th>**Research**</th><th>Pesquisa web, competitive intel</th><th>Sonnet</th></tr> </table> <p>Cada agente especialista:</p> <ul> <li>Tem seu proprio bot Telegram (token separado)</li> <li>Roda em processo Node.js independente</li> <li>Tem sua propria janela de contexto de 1M tokens</li> <li>Tem <code>CLAUDE.md</code> personalizado para o papel</li> <li>Compartilha o mesmo banco SQLite, skills e <code>.env</code></li> <li>Loga acoes na tabela <code>hive_mind</code> (visivel por todos os agentes)</li> </ul> <pre>
 # Criar agente interativamente
 npm run agent:create
 
@@ -247,82 +137,12 @@ npm start -- --agent comms
 
 # Instalar como servico systemd
 bash scripts/agent-service.sh install comms
-</pre>
-<h3>Sessao e historico</h3>
-<pre>
+</pre> <h3>Sessao e historico</h3> <pre>
 /newchat              — Limpa sessao Claude, comeca do zero
 /respin               — Recarrega ultimas 20 turns apos /newchat
 /ollama clear         — Limpa historico Ollama
 /openrouter clear     — Limpa historico OpenRouter
-</pre>
-<p>O Claude mantém sessao persistente entre mensagens (context carry). Ollama e OpenRouter mantém historico em memoria (reseta no restart do bot).</p>
-<p>---</p>
-<h2>Comandos Telegram</h2>
-<h3>Agentes</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>(mensagem normal)</th><th>Vai para Ollama (ou orquestrador se /orq ON)</th></tr>
-<tr><th>`/claude &lt;msg&gt;`</th><th>Envia direto para Claude Code (acesso completo a tools)</th></tr>
-<tr><th>`/ollama &lt;msg&gt;`</th><th>Envia para Ollama local</th></tr>
-<tr><th>`/codex &lt;msg&gt;`</th><th>Envia para Codex (OpenAI)</th></tr>
-<tr><th>`/openrouter &lt;msg&gt;`</th><th>Envia para OpenRouter</th></tr>
-<tr><th>`/claude on/off`</th><th>Sticky mode: fixa todas as msgs no Claude</th></tr>
-<tr><th>`/ollama on/off`</th><th>Sticky mode: fixa todas as msgs no Ollama</th></tr>
-<tr><th>`/codex on/off`</th><th>Sticky mode: fixa todas as msgs no Codex</th></tr>
-<tr><th>`/openrouter on/off`</th><th>Sticky mode: fixa todas as msgs no OpenRouter</th></tr>
-<tr><th>`/orq`</th><th>Liga/desliga orquestrador automatico</th></tr>
-<tr><th>`/models`</th><th>Mostra modelo ativo de cada agente</th></tr>
-</table>
-<h3>Second Brain</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>`/brain &lt;texto&gt;`</th><th>Salva texto como nota no vault (`~/vault/inbox/`)</th></tr>
-<tr><th>`/brain` (com arquivo)</th><th>Envia documento com legenda `/brain` para salvar no vault</th></tr>
-<tr><th>`/daily`</th><th>Standup matinal: le nota do dia, checa inbox, lista prioridades</th></tr>
-<tr><th>`/dia`</th><th>Alias de `/daily` (mesmo comportamento)</th></tr>
-<tr><th>`/tldr`</th><th>Salva resumo da sessao no vault (decisoes, contexto, proximos passos)</th></tr>
-<tr><th>`/resuma`</th><th>Alias de `/tldr` (mesmo comportamento)</th></tr>
-<tr><th>`/file-intel`</th><th>Processa pasta de docs e gera resumos (via Claude skill)</th></tr>
-</table>
-<h3>Modelos</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>`/model &lt;nome&gt;`</th><th>Troca modelo Claude (opus/sonnet/haiku)</th></tr>
-<tr><th>`/ollama model &lt;nome&gt;`</th><th>Troca modelo Ollama</th></tr>
-<tr><th>`/openrouter model &lt;nome&gt;`</th><th>Troca modelo OpenRouter</th></tr>
-<tr><th>`/models`</th><th>Mostra modelo ativo de cada agente</th></tr>
-</table>
-<h3>Sessao</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>`/newchat`</th><th>Nova sessao Claude limpa</th></tr>
-<tr><th>`/respin`</th><th>Recupera ultimas 20 turns numa sessao nova</th></tr>
-<tr><th>`/ollama clear`</th><th>Limpa historico Ollama</th></tr>
-<tr><th>`/openrouter clear`</th><th>Limpa historico OpenRouter</th></tr>
-</table>
-<h3>Monitoramento</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>`/dashboard`</th><th>Link para o dashboard web</th></tr>
-<tr><th>`/memory`</th><th>Mostra memorias recentes</th></tr>
-<tr><th>`/stop`</th><th>Cancela query em execucao</th></tr>
-</table>
-<h3>Outros</h3>
-<table>
-<tr><th>Comando</th><th>Descricao</th></tr>
-<tr><th>`/voice`</th><th>Liga/desliga respostas em audio</th></tr>
-<tr><th>`/forget`</th><th>Limpa sessao (memorias decaem naturalmente)</th></tr>
-<tr><th>`/wa`</th><th>Interface WhatsApp</th></tr>
-<tr><th>`/slack`</th><th>Interface Slack</th></tr>
-<tr><th>`/help`</th><th>Lista todos os comandos</th></tr>
-</table>
-<p>---</p>
-<h2>Second Brain</h2>
-<p>Sistema de "segundo cerebro" integrado ao bot. Baseado no <a href="https://github.com/linnoff88-dev/arckhe-second-brain">second-brain</a>.</p>
-<p>Armazena notas, documentos e contexto num vault local (pasta com arquivos <code>.md</code>). O Claude le suas notas antes de responder e salva resumos depois de cada sessao. O conhecimento acumula ao longo do tempo.</p>
-<h3>O que e o vault</h3>
-<p>O vault e uma pasta no seu computador (<code>~/vault/</code> por padrao) com subpastas organizadas:</p>
-<pre>
+</pre> <p>O Claude mantém sessao persistente entre mensagens (context carry). Ollama e OpenRouter mantém historico em memoria (reseta no restart do bot).</p> <p>---</p> <h2>Comandos Telegram</h2> <h3>Agentes</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>(mensagem normal)</th><th>Vai para Ollama (ou orquestrador se /orq ON)</th></tr> <tr><th>`/claude &lt;msg&gt;`</th><th>Envia direto para Claude Code (acesso completo a tools)</th></tr> <tr><th>`/ollama &lt;msg&gt;`</th><th>Envia para Ollama local</th></tr> <tr><th>`/codex &lt;msg&gt;`</th><th>Envia para Codex (OpenAI)</th></tr> <tr><th>`/openrouter &lt;msg&gt;`</th><th>Envia para OpenRouter</th></tr> <tr><th>`/claude on/off`</th><th>Sticky mode: fixa todas as msgs no Claude</th></tr> <tr><th>`/ollama on/off`</th><th>Sticky mode: fixa todas as msgs no Ollama</th></tr> <tr><th>`/codex on/off`</th><th>Sticky mode: fixa todas as msgs no Codex</th></tr> <tr><th>`/openrouter on/off`</th><th>Sticky mode: fixa todas as msgs no OpenRouter</th></tr> <tr><th>`/orq`</th><th>Liga/desliga orquestrador automatico</th></tr> <tr><th>`/models`</th><th>Mostra modelo ativo de cada agente</th></tr> </table> <h3>Second Brain</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>`/brain &lt;texto&gt;`</th><th>Salva texto como nota no vault (`~/vault/inbox/`)</th></tr> <tr><th>`/brain` (com arquivo)</th><th>Envia documento com legenda `/brain` para salvar no vault</th></tr> <tr><th>`/daily`</th><th>Standup matinal: le nota do dia, checa inbox, lista prioridades</th></tr> <tr><th>`/dia`</th><th>Alias de `/daily` (mesmo comportamento)</th></tr> <tr><th>`/tldr`</th><th>Salva resumo da sessao no vault (decisoes, contexto, proximos passos)</th></tr> <tr><th>`/resuma`</th><th>Alias de `/tldr` (mesmo comportamento)</th></tr> <tr><th>`/file-intel`</th><th>Processa pasta de docs e gera resumos (via Claude skill)</th></tr> </table> <h3>Modelos</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>`/model &lt;nome&gt;`</th><th>Troca modelo Claude (opus/sonnet/haiku)</th></tr> <tr><th>`/ollama model &lt;nome&gt;`</th><th>Troca modelo Ollama</th></tr> <tr><th>`/openrouter model &lt;nome&gt;`</th><th>Troca modelo OpenRouter</th></tr> <tr><th>`/models`</th><th>Mostra modelo ativo de cada agente</th></tr> </table> <h3>Sessao</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>`/newchat`</th><th>Nova sessao Claude limpa</th></tr> <tr><th>`/respin`</th><th>Recupera ultimas 20 turns numa sessao nova</th></tr> <tr><th>`/ollama clear`</th><th>Limpa historico Ollama</th></tr> <tr><th>`/openrouter clear`</th><th>Limpa historico OpenRouter</th></tr> </table> <h3>Monitoramento</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>`/dashboard`</th><th>Link para o dashboard web</th></tr> <tr><th>`/memory`</th><th>Mostra memorias recentes</th></tr> <tr><th>`/stop`</th><th>Cancela query em execucao</th></tr> </table> <h3>Outros</h3> <table> <tr><th>Comando</th><th>Descricao</th></tr> <tr><th>`/voice`</th><th>Liga/desliga respostas em audio</th></tr> <tr><th>`/forget`</th><th>Limpa sessao (memorias decaem naturalmente)</th></tr> <tr><th>`/wa`</th><th>Interface WhatsApp</th></tr> <tr><th>`/slack`</th><th>Interface Slack</th></tr> <tr><th>`/help`</th><th>Lista todos os comandos</th></tr> </table> <p>---</p> <h2>Second Brain</h2> <p>Sistema de "segundo cerebro" integrado ao bot. Baseado no <a href="https://github.com/linnoff88-dev/arckhe-second-brain">second-brain</a>.</p> <p>Armazena notas, documentos e contexto num vault local (pasta com arquivos <code>.md</code>). O Claude le suas notas antes de responder e salva resumos depois de cada sessao. O conhecimento acumula ao longo do tempo.</p> <h3>O que e o vault</h3> <p>O vault e uma pasta no seu computador (<code>~/vault/</code> por padrao) com subpastas organizadas:</p> <pre>
 ~/vault/
 ├── inbox/       Tudo entra aqui primeiro (notas, arquivos, docs)
 ├── daily/       Notas diarias automaticas (2026-03-17.md)
@@ -330,10 +150,7 @@ bash scripts/agent-service.sh install comms
 ├── research/    Pesquisas e referencias
 ├── archive/     Coisas finalizadas (nunca deletar, so mover)
 └── memory.md    Log de sessoes (atualizado pelo /tldr)
-</pre>
-<p>Voce nao precisa usar o app Obsidian. Funciona com qualquer editor ou so via bot.</p>
-<h3>Setup do vault</h3>
-<pre>
+</pre> <p>Voce nao precisa usar o app Obsidian. Funciona com qualquer editor ou so via bot.</p> <h3>Setup do vault</h3> <pre>
 # Criar vault a partir do template
 cp -r vault-template/* ~/vault/
 
@@ -345,96 +162,28 @@ cp -r skills/daily ~/.claude/skills/
 cp -r skills/tldr ~/.claude/skills/
 cp -r skills/file-intel ~/.claude/skills/
 cp -r skills/vault-setup ~/.claude/skills/
-</pre>
-<p>O <code>VAULT_PATH</code> ja vem configurado como <code>~/vault</code> no <code>.env</code>. Para mudar, edite a variavel.</p>
-<h3>Como salvar coisas no brain</h3>
-<p>Existem 3 formas de salvar conteudo no vault via Telegram:</p>
-<h3>1. Comando /brain</h3>
-<pre>
+</pre> <p>O <code>VAULT_PATH</code> ja vem configurado como <code>~/vault</code> no <code>.env</code>. Para mudar, edite a variavel.</p> <h3>Como salvar coisas no brain</h3> <p>Existem 3 formas de salvar conteudo no vault via Telegram:</p> <h3>1. Comando /brain</h3> <pre>
 /brain reuniao com cliente dia 20 sobre proposta de consultoria
-</pre>
-<p>Cria uma nota <code>.md</code> em <code>~/vault/inbox/</code> com o texto, datada automaticamente.</p>
-<h3>2. Enviar arquivo com legenda</h3>
-<p>Envia qualquer arquivo (PDF, Word, planilha, imagem) pelo Telegram com a legenda:</p>
-<ul>
-<li><code>/brain</code></li>
-<li>"guarda isso"</li>
-<li>"salva no brain"</li>
-</ul>
-<p>O arquivo vai direto para <code>~/vault/inbox/</code> com o nome original.</p>
-<h3>3. Linguagem natural (triggers automaticos)</h3>
-<p>Nao precisa de comando. Escreve normalmente e o bot detecta a intencao:</p>
-<table>
-<tr><th>Frase</th><th>Exemplo</th></tr>
-<tr><th>&quot;guarda isso&quot;</th><th>&quot;guarda isso: senha do wifi e XYZ123&quot;</th></tr>
-<tr><th>&quot;guarda isto&quot;</th><th>&quot;guarda isto que o cliente falou sobre prazo&quot;</th></tr>
-<tr><th>&quot;salva isso&quot;</th><th>&quot;salva isso no brain&quot;</th></tr>
-<tr><th>&quot;salva no brain&quot;</th><th>&quot;salva no brain: link do documento final&quot;</th></tr>
-<tr><th>&quot;salva no cerebro&quot;</th><th>&quot;salva no cerebro: framework de precificacao&quot;</th></tr>
-<tr><th>&quot;armazena isso&quot;</th><th>&quot;armazena isso: contato do fornecedor&quot;</th></tr>
-<tr><th>&quot;memoriza isso&quot;</th><th>&quot;memoriza isso: preferencia do cliente por pagamento a vista&quot;</th></tr>
-<tr><th>&quot;lembra disso&quot;</th><th>&quot;lembra disso: deploy programado pra sexta&quot;</th></tr>
-<tr><th>&quot;manda pro brain&quot;</th><th>&quot;manda pro brain: notas da call de hoje&quot;</th></tr>
-<tr><th>&quot;save this&quot;</th><th>&quot;save this: meeting notes from today&quot;</th></tr>
-<tr><th>&quot;store this&quot;</th><th>&quot;store this: API endpoint documentation&quot;</th></tr>
-</table>
-<p>O bot extrai o conteudo (tudo apos o trigger) e salva como nota em <code>~/vault/inbox/</code>.</p>
-<h3>Como usar o vault no dia a dia</h3>
-<h3>Standup matinal: /daily ou /dia</h3>
-<pre>
+</pre> <p>Cria uma nota <code>.md</code> em <code>~/vault/inbox/</code> com o texto, datada automaticamente.</p> <h3>2. Enviar arquivo com legenda</h3> <p>Envia qualquer arquivo (PDF, Word, planilha, imagem) pelo Telegram com a legenda:</p> <ul> <li><code>/brain</code></li> <li>"guarda isso"</li> <li>"salva no brain"</li> </ul> <p>O arquivo vai direto para <code>~/vault/inbox/</code> com o nome original.</p> <h3>3. Linguagem natural (triggers automaticos)</h3> <p>Nao precisa de comando. Escreve normalmente e o bot detecta a intencao:</p> <table> <tr><th>Frase</th><th>Exemplo</th></tr> <tr><th>&quot;guarda isso&quot;</th><th>&quot;guarda isso: senha do wifi e XYZ123&quot;</th></tr> <tr><th>&quot;guarda isto&quot;</th><th>&quot;guarda isto que o cliente falou sobre prazo&quot;</th></tr> <tr><th>&quot;salva isso&quot;</th><th>&quot;salva isso no brain&quot;</th></tr> <tr><th>&quot;salva no brain&quot;</th><th>&quot;salva no brain: link do documento final&quot;</th></tr> <tr><th>&quot;salva no cerebro&quot;</th><th>&quot;salva no cerebro: framework de precificacao&quot;</th></tr> <tr><th>&quot;armazena isso&quot;</th><th>&quot;armazena isso: contato do fornecedor&quot;</th></tr> <tr><th>&quot;memoriza isso&quot;</th><th>&quot;memoriza isso: preferencia do cliente por pagamento a vista&quot;</th></tr> <tr><th>&quot;lembra disso&quot;</th><th>&quot;lembra disso: deploy programado pra sexta&quot;</th></tr> <tr><th>&quot;manda pro brain&quot;</th><th>&quot;manda pro brain: notas da call de hoje&quot;</th></tr> <tr><th>&quot;save this&quot;</th><th>&quot;save this: meeting notes from today&quot;</th></tr> <tr><th>&quot;store this&quot;</th><th>&quot;store this: API endpoint documentation&quot;</th></tr> </table> <p>O bot extrai o conteudo (tudo apos o trigger) e salva como nota em <code>~/vault/inbox/</code>.</p> <h3>Como usar o vault no dia a dia</h3> <h3>Standup matinal: /daily ou /dia</h3> <pre>
 /daily
-</pre>
-<p>O bot (via Claude):</p>
-<p>1. Abre ou cria a nota do dia em <code>~/vault/daily/2026-03-17.md</code></p>
-<p>2. Verifica se tem arquivos novos em <code>~/vault/inbox/</code></p>
-<p>3. Le o <code>memory.md</code> para contexto recente</p>
-<p>4. Lista as 3 prioridades do dia</p>
-<p>5. Pergunta: "What are we working on today?"</p>
-<h3>Resumo de sessao: /tldr ou /resuma</h3>
-<pre>
+</pre> <p>O bot (via Claude):</p> <p>1. Abre ou cria a nota do dia em <code>~/vault/daily/2026-03-17.md</code></p> <p>2. Verifica se tem arquivos novos em <code>~/vault/inbox/</code></p> <p>3. Le o <code>memory.md</code> para contexto recente</p> <p>4. Lista as 3 prioridades do dia</p> <p>5. Pergunta: "What are we working on today?"</p> <h3>Resumo de sessao: /tldr ou /resuma</h3> <pre>
 /tldr
-</pre>
-<p>O bot (via Claude):</p>
-<p>1. Resume a conversa atual: decisoes, coisas para lembrar, proximos passos</p>
-<p>2. Salva como nota <code>.md</code> na pasta mais relevante do vault (projects/, research/, ou daily/)</p>
-<p>3. Appende um resumo no <code>~/vault/memory.md</code> com a data</p>
-<p>O <code>memory.md</code> funciona como log acumulativo. Cada <code>/tldr</code> adiciona uma entrada. Com o tempo, o Claude pode ler esse arquivo para entender o historico de decisoes.</p>
-<h3>Processar documentos: /file-intel</h3>
-<pre>
+</pre> <p>O bot (via Claude):</p> <p>1. Resume a conversa atual: decisoes, coisas para lembrar, proximos passos</p> <p>2. Salva como nota <code>.md</code> na pasta mais relevante do vault (projects/, research/, ou daily/)</p> <p>3. Appende um resumo no <code>~/vault/memory.md</code> com a data</p> <p>O <code>memory.md</code> funciona como log acumulativo. Cada <code>/tldr</code> adiciona uma entrada. Com o tempo, o Claude pode ler esse arquivo para entender o historico de decisoes.</p> <h3>Processar documentos: /file-intel</h3> <pre>
 /claude /file-intel
-</pre>
-<p>Ou pela linha de comando:</p>
-<pre>
+</pre> <p>Ou pela linha de comando:</p> <pre>
 # Processar todos os arquivos de uma pasta
 python scripts/process_files_with_gemini.py ~/Documents/contratos
 
 # Converter docs em notas Obsidian direto no inbox
 python scripts/process_docs_to_obsidian.py ~/Documents/contratos ~/vault/inbox
-</pre>
-<p>O processamento usa fallback automatico de LLM:</p>
-<p>1. <strong>Gemini</strong> (Google AI Studio, gratis) — default, rapido</p>
-<p>2. <strong>Claude CLI</strong> — se Gemini falhar (usa sua conta Claude)</p>
-<p>3. <strong>Ollama local</strong> — se ambos falharem (gratis, mais lento)</p>
-<p>Formatos suportados: PDF, PPTX, XLSX, DOCX, CSV, JSON, XML, MD, TXT, PY, JS, HTML, CSS, e qualquer arquivo texto.</p>
-<p>Para cada arquivo processado, gera:</p>
-<ul>
-<li><code><nome>_summary.md</code> — resumo individual no formato Obsidian</li>
-<li><code>MASTER_SUMMARY.md</code> — digest completo de todos os arquivos</li>
-</ul>
-<p>A saida vai para <code>outputs/file_summaries/YYYY-MM-DD/</code>.</p>
-<h3>Estrutura de uma nota salva</h3>
-<p>Quando voce manda <code>/brain <texto></code>, a nota criada tem este formato:</p>
-<pre>
+</pre> <p>O processamento usa fallback automatico de LLM:</p> <p>1. <strong>Gemini</strong> (Google AI Studio, gratis) — default, rapido</p> <p>2. <strong>Claude CLI</strong> — se Gemini falhar (usa sua conta Claude)</p> <p>3. <strong>Ollama local</strong> — se ambos falharem (gratis, mais lento)</p> <p>Formatos suportados: PDF, PPTX, XLSX, DOCX, CSV, JSON, XML, MD, TXT, PY, JS, HTML, CSS, e qualquer arquivo texto.</p> <p>Para cada arquivo processado, gera:</p> <ul> <li><code><nome>_summary.md</nome></code> — resumo individual no formato Obsidian</li> <li><code>MASTER_SUMMARY.md</code> — digest completo de todos os arquivos</li> </ul> <p>A saida vai para <code>outputs/file_summaries/YYYY-MM-DD/</code>.</p> <h3>Estrutura de uma nota salva</h3> <p>Quando voce manda <code>/brain <texto></texto></code>, a nota criada tem este formato:</p> <pre>
 ---
 date: 2026-03-17
 source: telegram
 ---
 
 reuniao com cliente dia 20 sobre proposta de consultoria
-</pre>
-<p>Quando o <code>/file-intel</code> processa um documento, gera resumos mais elaborados com TL;DR, numeros, implicacoes e proximos passos.</p>
-<h3>Fluxo completo recomendado</h3>
-<pre>
+</pre> <p>Quando o <code>/file-intel</code> processa um documento, gera resumos mais elaborados com TL;DR, numeros, implicacoes e proximos passos.</p> <h3>Fluxo completo recomendado</h3> <pre>
 1. De manha:     /daily (ou /dia)
                   -&gt; Bot mostra prioridades e o que tem no inbox
 
@@ -447,11 +196,7 @@ reuniao com cliente dia 20 sobre proposta de consultoria
 
 4. Fim do dia:   /tldr (ou /resuma)
                   -&gt; Salva o que foi feito e decidido
-</pre>
-<p>---</p>
-<h2>Deploy</h2>
-<p>Roda como systemd user service em <code>~/.config/systemd/user/openpcbot.service</code>.</p>
-<pre>
+</pre> <p>---</p> <h2>Deploy</h2> <p>Roda como systemd user service em <code>~/.config/systemd/user/openpcbot.service</code>.</p> <pre>
 # Status
 systemctl --user status openpcbot
 
@@ -463,176 +208,40 @@ systemctl --user restart openpcbot
 
 # Build + restart
 npm run build &amp;&amp; systemctl --user restart openpcbot
-</pre>
-<p>---</p>
-<h2>Configuracao</h2>
-<p>Variaveis principais em <code>.env</code> (ver <code>.env.example</code> para lista completa):</p>
-<table>
-<tr><th>Variavel</th><th>Obrigatoria</th><th>Descricao</th></tr>
-<tr><th>`TELEGRAM_BOT_TOKEN`</th><th>Sim</th><th>Token do @BotFather</th></tr>
-<tr><th>`ALLOWED_CHAT_ID`</th><th>Sim</th><th>Seu chat ID (envia /chatid)</th></tr>
-<tr><th>`VAULT_PATH`</th><th>Nao</th><th>Caminho do vault second brain (default: ~/vault)</th></tr>
-<tr><th>`GOOGLE_API_KEY`</th><th>Nao</th><th>Gemini (gratis) para /file-intel e video</th></tr>
-<tr><th>`OLLAMA_URL`</th><th>Nao</th><th>URL do Ollama (default: localhost:11434)</th></tr>
-<tr><th>`OLLAMA_MODEL`</th><th>Nao</th><th>Modelo para chat direto</th></tr>
-<tr><th>`OLLAMA_ROUTER_MODEL`</th><th>Nao</th><th>Modelo para o orquestrador</th></tr>
-<tr><th>`OPENROUTER_API_KEY`</th><th>Nao</th><th>Key do OpenRouter</th></tr>
-<tr><th>`OPENROUTER_MODEL`</th><th>Nao</th><th>Modelo do OpenRouter</th></tr>
-<tr><th>`ANTHROPIC_API_KEY`</th><th>Nao</th><th>Pay-per-token (alternativa ao Max)</th></tr>
-<tr><th>`GROQ_API_KEY`</th><th>Nao</th><th>Voice input (Whisper)</th></tr>
-<tr><th>`ELEVENLABS_API_KEY`</th><th>Nao</th><th>Voice output</th></tr>
-<tr><th>`ELEVENLABS_VOICE_ID`</th><th>Nao</th><th>ID da voz clonada no ElevenLabs</th></tr>
-<tr><th>`DASHBOARD_TOKEN`</th><th>Nao</th><th>Token para acesso ao dashboard</th></tr>
-<tr><th>`SLACK_USER_TOKEN`</th><th>Nao</th><th>Token Slack (xoxp-)</th></tr>
-<tr><th>Google Workspace</th><th>Nao</th><th>Instala `npm i -g @googleworkspace/cli` e roda `gws auth login`</th></tr>
-</table>
-<p>---</p>
-<h2>Guia de Setup por Componente</h2>
-<h3>Telegram Bot (obrigatorio)</h3>
-<p>O bot Telegram e o unico requisito. Tudo mais e opcional.</p>
-<p>1. Abre o Telegram e busca <strong>@BotFather</strong></p>
-<p>2. Envia <code>/newbot</code></p>
-<p>3. Escolhe um nome e username (ex: <code>MeuBot</code>, <code>meu_bot</code>)</p>
-<p>4. Copia o token que o BotFather te da (tipo <code>1234567890:AAFxxxxxxx</code>)</p>
-<p>5. Cola no <code>.env</code>:</p>
-<pre>
+</pre> <p>---</p> <h2>Configuracao</h2> <p>Variaveis principais em <code>.env</code> (ver <code>.env.example</code> para lista completa):</p> <table> <tr><th>Variavel</th><th>Obrigatoria</th><th>Descricao</th></tr> <tr><th>`TELEGRAM_BOT_TOKEN`</th><th>Sim</th><th>Token do @BotFather</th></tr> <tr><th>`ALLOWED_CHAT_ID`</th><th>Sim</th><th>Seu chat ID (envia /chatid)</th></tr> <tr><th>`VAULT_PATH`</th><th>Nao</th><th>Caminho do vault second brain (default: ~/vault)</th></tr> <tr><th>`GOOGLE_API_KEY`</th><th>Nao</th><th>Gemini (gratis) para /file-intel e video</th></tr> <tr><th>`OLLAMA_URL`</th><th>Nao</th><th>URL do Ollama (default: localhost:11434)</th></tr> <tr><th>`OLLAMA_MODEL`</th><th>Nao</th><th>Modelo para chat direto</th></tr> <tr><th>`OLLAMA_ROUTER_MODEL`</th><th>Nao</th><th>Modelo para o orquestrador</th></tr> <tr><th>`OPENROUTER_API_KEY`</th><th>Nao</th><th>Key do OpenRouter</th></tr> <tr><th>`OPENROUTER_MODEL`</th><th>Nao</th><th>Modelo do OpenRouter</th></tr> <tr><th>`ANTHROPIC_API_KEY`</th><th>Nao</th><th>Pay-per-token (alternativa ao Max)</th></tr> <tr><th>`GROQ_API_KEY`</th><th>Nao</th><th>Voice input (Whisper)</th></tr> <tr><th>`ELEVENLABS_API_KEY`</th><th>Nao</th><th>Voice output</th></tr> <tr><th>`ELEVENLABS_VOICE_ID`</th><th>Nao</th><th>ID da voz clonada no ElevenLabs</th></tr> <tr><th>`DASHBOARD_TOKEN`</th><th>Nao</th><th>Token para acesso ao dashboard</th></tr> <tr><th>`SLACK_USER_TOKEN`</th><th>Nao</th><th>Token Slack (xoxp-)</th></tr> <tr><th>Google Workspace</th><th>Nao</th><th>Instala `npm i -g @googleworkspace/cli` e roda `gws auth login`</th></tr> </table> <p>---</p> <h2>Guia de Setup por Componente</h2> <h3>Telegram Bot (obrigatorio)</h3> <p>O bot Telegram e o unico requisito. Tudo mais e opcional.</p> <p>1. Abre o Telegram e busca <strong>@BotFather</strong></p> <p>2. Envia <code>/newbot</code></p> <p>3. Escolhe um nome e username (ex: <code>MeuBot</code>, <code>meu_bot</code>)</p> <p>4. Copia o token que o BotFather te da (tipo <code>1234567890:AAFxxxxxxx</code>)</p> <p>5. Cola no <code>.env</code>:</p> <pre>
    TELEGRAM_BOT_TOKEN=1234567890:AAFxxxxxxx
-</pre>
-<p>6. Inicia o bot (<code>npm start</code>), manda <code>/chatid</code> no Telegram</p>
-<p>7. Cola o numero no <code>.env</code>:</p>
-<pre>
+</pre> <p>6. Inicia o bot (<code>npm start</code>), manda <code>/chatid</code> no Telegram</p> <p>7. Cola o numero no <code>.env</code>:</p> <pre>
    ALLOWED_CHAT_ID=123456789
-</pre>
-<p>8. Reinicia o bot</p>
-<h3>Claude Code (agente principal)</h3>
-<p>O Claude roda via Claude Code CLI, que usa sua conta Anthropic.</p>
-<p>1. Instala: <code>npm i -g @anthropic-ai/claude-code</code></p>
-<p>2. Loga: <code>claude login</code> (Free, Pro ou Max — qualquer plano funciona)</p>
-<p>3. Testa: <code>claude "oi"</code> no terminal</p>
-<p><strong>Nenhuma variavel no <code>.env</code> necessaria</strong> — usa o login local. Se quiser pay-per-token:</p>
-<pre>
+</pre> <p>8. Reinicia o bot</p> <h3>Claude Code (agente principal)</h3> <p>O Claude roda via Claude Code CLI, que usa sua conta Anthropic.</p> <p>1. Instala: <code>npm i -g @anthropic-ai/claude-code</code></p> <p>2. Loga: <code>claude login</code> (Free, Pro ou Max — qualquer plano funciona)</p> <p>3. Testa: <code>claude "oi"</code> no terminal</p> <p><strong>Nenhuma variavel no <code>.env</code> necessaria</strong> — usa o login local. Se quiser pay-per-token:</p> <pre>
 ANTHROPIC_API_KEY=sk-ant-xxxxx
-</pre>
-<p><strong>Plano recomendado:</strong> Max ($100 ou $200) com Opus. Sonnet funciona mas nao da conta de tarefas complexas com tools.</p>
-<h3>Ollama (LLM local, gratis)</h3>
-<p>Roda modelos de linguagem localmente. Zero custo, resposta imediata.</p>
-<p>1. Instala: <a href="https://ollama.ai">ollama.ai</a></p>
-<p>2. Inicia: <code>ollama serve</code></p>
-<p>3. Baixa um modelo: <code>ollama pull qwen3.5:35b-a3b</code></p>
-<p>4. (Opcional) Modelo leve pro orquestrador: <code>ollama pull qwen2.5:14b</code></p>
-<p>5. No <code>.env</code>:</p>
-<pre>
+</pre> <p><strong>Plano recomendado:</strong> Max ($100 ou $200) com Opus. Sonnet funciona mas nao da conta de tarefas complexas com tools.</p> <h3>Ollama (LLM local, gratis)</h3> <p>Roda modelos de linguagem localmente. Zero custo, resposta imediata.</p> <p>1. Instala: <a href="https://ollama.ai">ollama.ai</a></p> <p>2. Inicia: <code>ollama serve</code></p> <p>3. Baixa um modelo: <code>ollama pull qwen3.5:35b-a3b</code></p> <p>4. (Opcional) Modelo leve pro orquestrador: <code>ollama pull qwen2.5:14b</code></p> <p>5. No <code>.env</code>:</p> <pre>
    OLLAMA_URL=http://localhost:11434
    OLLAMA_MODEL=qwen3.5:35b-a3b
    OLLAMA_ROUTER_MODEL=qwen2.5:14b
-</pre>
-<p><strong>Modelos recomendados:</strong></p>
-<ul>
-<li>Chat geral: <code>qwen3.5:35b-a3b</code> (rapido, bom em PT-BR)</li>
-<li>Orquestrador: <code>qwen2.5:14b</code> (leve, so classifica)</li>
-<li>Alternativas: <code>llama3.2</code>, <code>mistral</code>, <code>deepseek-r1</code></li>
-</ul>
-<p>Ver modelos disponiveis: <code>ollama list</code> ou <code>/models</code> no Telegram.</p>
-<h3>OpenRouter (multi-modelo)</h3>
-<p>Acesso a dezenas de modelos (DeepSeek, Llama, Mistral, etc.) por uma API so.</p>
-<p>1. Cria conta: <a href="https://openrouter.ai">openrouter.ai</a></p>
-<p>2. Gera API key: <a href="https://openrouter.ai/keys">openrouter.ai/keys</a></p>
-<p>3. No <code>.env</code>:</p>
-<pre>
+</pre> <p><strong>Modelos recomendados:</strong></p> <ul> <li>Chat geral: <code>qwen3.5:35b-a3b</code> (rapido, bom em PT-BR)</li> <li>Orquestrador: <code>qwen2.5:14b</code> (leve, so classifica)</li> <li>Alternativas: <code>llama3.2</code>, <code>mistral</code>, <code>deepseek-r1</code></li> </ul> <p>Ver modelos disponiveis: <code>ollama list</code> ou <code>/models</code> no Telegram.</p> <h3>OpenRouter (multi-modelo)</h3> <p>Acesso a dezenas de modelos (DeepSeek, Llama, Mistral, etc.) por uma API so.</p> <p>1. Cria conta: <a href="https://openrouter.ai">openrouter.ai</a></p> <p>2. Gera API key: <a href="https://openrouter.ai/keys">openrouter.ai/keys</a></p> <p>3. No <code>.env</code>:</p> <pre>
    OPENROUTER_API_KEY=sk-or-xxxxx
    OPENROUTER_MODEL=deepseek/deepseek-chat
-</pre>
-<p>Troca modelo em tempo real: <code>/openrouter model google/gemini-2.0-flash-001</code></p>
-<h3>Codex (OpenAI coding agent)</h3>
-<p>Agent de codificacao da OpenAI. Funciona em modo full-auto.</p>
-<p>1. Instala: <code>npm i -g @openai/codex</code></p>
-<p>2. No <code>.env</code>:</p>
-<pre>
+</pre> <p>Troca modelo em tempo real: <code>/openrouter model google/gemini-2.0-flash-001</code></p> <h3>Codex (OpenAI coding agent)</h3> <p>Agent de codificacao da OpenAI. Funciona em modo full-auto.</p> <p>1. Instala: <code>npm i -g @openai/codex</code></p> <p>2. No <code>.env</code>:</p> <pre>
    OPENAI_API_KEY=sk-xxxxx
-</pre>
-<h3>Gemini — Google AI (gratis)</h3>
-<p>Usado para processamento de video e pelo <code>/file-intel</code> (analise de documentos).</p>
-<p>1. Vai em <a href="https://aistudio.google.com">aistudio.google.com</a></p>
-<p>2. Clica "Get API key" — gratis, sem cartao</p>
-<p>3. No <code>.env</code>:</p>
-<pre>
+</pre> <h3>Gemini — Google AI (gratis)</h3> <p>Usado para processamento de video e pelo <code>/file-intel</code> (analise de documentos).</p> <p>1. Vai em <a href="https://aistudio.google.com">aistudio.google.com</a></p> <p>2. Clica "Get API key" — gratis, sem cartao</p> <p>3. No <code>.env</code>:</p> <pre>
    GOOGLE_API_KEY=AIzaSyxxxxxxx
-</pre>
-<h3>Voz — Input (Groq Whisper)</h3>
-<p>Transcreve notas de voz enviadas no Telegram.</p>
-<p>1. Cria conta: <a href="https://console.groq.com">console.groq.com</a> — gratis, sem cartao</p>
-<p>2. Gera API key</p>
-<p>3. No <code>.env</code>:</p>
-<pre>
+</pre> <h3>Voz — Input (Groq Whisper)</h3> <p>Transcreve notas de voz enviadas no Telegram.</p> <p>1. Cria conta: <a href="https://console.groq.com">console.groq.com</a> — gratis, sem cartao</p> <p>2. Gera API key</p> <p>3. No <code>.env</code>:</p> <pre>
    GROQ_API_KEY=gsk_xxxxx
-</pre>
-<p>Modelo usado: <code>whisper-large-v3</code>. Sem esta key, notas de voz sao ignoradas.</p>
-<h3>Voz — Output (ElevenLabs)</h3>
-<p>Converte respostas do bot em audio. Pode clonar sua propria voz.</p>
-<p>1. Cria conta: <a href="https://elevenlabs.io">elevenlabs.io</a></p>
-<p>2. Vai em "Voice Lab" e clona sua voz (ou usa uma pronta)</p>
-<p>3. Copia o Voice ID (string tipo <code>21m00Tcm4TlvDq8ikWAM</code>)</p>
-<p>4. No <code>.env</code>:</p>
-<pre>
+</pre> <p>Modelo usado: <code>whisper-large-v3</code>. Sem esta key, notas de voz sao ignoradas.</p> <h3>Voz — Output (ElevenLabs)</h3> <p>Converte respostas do bot em audio. Pode clonar sua propria voz.</p> <p>1. Cria conta: <a href="https://elevenlabs.io">elevenlabs.io</a></p> <p>2. Vai em "Voice Lab" e clona sua voz (ou usa uma pronta)</p> <p>3. Copia o Voice ID (string tipo <code>21m00Tcm4TlvDq8ikWAM</code>)</p> <p>4. No <code>.env</code>:</p> <pre>
    ELEVENLABS_API_KEY=xxxxx
    ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM
-</pre>
-<p><strong>Alternativas de TTS (fallback automatico):</strong></p>
-<p>1. ElevenLabs (melhor qualidade, voz clonada)</p>
-<p>2. Gradium AI (<code>GRADIUM_API_KEY</code> + <code>GRADIUM_VOICE_ID</code>, gratis 45k creditos/mes)</p>
-<p>3. macOS <code>say</code> + ffmpeg (gratis, funciona offline, so Mac)</p>
-<p>Liga/desliga voz: <code>/voice</code> no Telegram. Ou diz "responde com voz" na mensagem.</p>
-<h3>Dashboard Web</h3>
-<p>Painel web com metricas, tarefas, memoria, custos e chat em tempo real.</p>
-<p>1. Gera um token:</p>
-<pre>
+</pre> <p><strong>Alternativas de TTS (fallback automatico):</strong></p> <p>1. ElevenLabs (melhor qualidade, voz clonada)</p> <p>2. Gradium AI (<code>GRADIUM_API_KEY</code> + <code>GRADIUM_VOICE_ID</code>, gratis 45k creditos/mes)</p> <p>3. macOS <code>say</code> + ffmpeg (gratis, funciona offline, so Mac)</p> <p>Liga/desliga voz: <code>/voice</code> no Telegram. Ou diz "responde com voz" na mensagem.</p> <h3>Dashboard Web</h3> <p>Painel web com metricas, tarefas, memoria, custos e chat em tempo real.</p> <p>1. Gera um token:</p> <pre>
    node -e &quot;console.log(require(&#x27;crypto&#x27;).randomBytes(24).toString(&#x27;hex&#x27;))&quot;
-</pre>
-<p>2. No <code>.env</code>:</p>
-<pre>
+</pre> <p>2. No <code>.env</code>:</p> <pre>
    DASHBOARD_TOKEN=a3f8c2d1e5b794...
    DASHBOARD_PORT=3141
-</pre>
-<p>3. Rebuild e restart</p>
-<p>4. No Telegram: <code>/dashboard</code> — o bot te manda o link</p>
-<p><strong>Acesso remoto (opcional):</strong> use Cloudflare Tunnel. Ver detalhes em <a href="./CLAUDECLAW_GUIDE.md#step-5-optional--access-from-your-phone-anywhere">CLAUDECLAW_GUIDE.md</a>.</p>
-<h3>Slack</h3>
-<p>Le e envia mensagens no Slack pela sua conta.</p>
-<p>1. Vai em <a href="https://api.slack.com/apps">api.slack.com/apps</a> → <strong>Create New App</strong> → <strong>From scratch</strong></p>
-<p>2. Nome: qualquer um. Workspace: o seu.</p>
-<p>3. <strong>OAuth & Permissions</strong> → <strong>User Token Scopes</strong> (nao Bot Token!) — adiciona:</p>
-<ul>
-<li><code>channels:history</code>, <code>channels:read</code>, <code>chat:write</code></li>
-<li><code>groups:history</code>, <code>groups:read</code></li>
-<li><code>im:history</code>, <code>im:read</code></li>
-<li><code>mpim:history</code>, <code>mpim:read</code></li>
-<li><code>search:read</code>, <code>users:read</code></li>
-</ul>
-<p>4. <strong>Install to Workspace</strong> → <strong>Allow</strong></p>
-<p>5. Copia o <strong>User OAuth Token</strong> (comeca com <code>xoxp-</code>)</p>
-<p>6. No <code>.env</code>:</p>
-<pre>
+</pre> <p>3. Rebuild e restart</p> <p>4. No Telegram: <code>/dashboard</code> — o bot te manda o link</p> <p><strong>Acesso remoto (opcional):</strong> use Cloudflare Tunnel. Ver detalhes em <a href="./CLAUDECLAW_GUIDE.md#step-5-optional--access-from-your-phone-anywhere">CLAUDECLAW_GUIDE.md</a>.</p> <h3>Slack</h3> <p>Le e envia mensagens no Slack pela sua conta.</p> <p>1. Vai em <a href="https://api.slack.com/apps">api.slack.com/apps</a> → <strong>Create New App</strong> → <strong>From scratch</strong></p> <p>2. Nome: qualquer um. Workspace: o seu.</p> <p>3. <strong>OAuth & Permissions</strong> → <strong>User Token Scopes</strong> (nao Bot Token!) — adiciona:</p> <ul> <li><code>channels:history</code>, <code>channels:read</code>, <code>chat:write</code></li> <li><code>groups:history</code>, <code>groups:read</code></li> <li><code>im:history</code>, <code>im:read</code></li> <li><code>mpim:history</code>, <code>mpim:read</code></li> <li><code>search:read</code>, <code>users:read</code></li> </ul> <p>4. <strong>Install to Workspace</strong> → <strong>Allow</strong></p> <p>5. Copia o <strong>User OAuth Token</strong> (comeca com <code>xoxp-</code>)</p> <p>6. No <code>.env</code>:</p> <pre>
    SLACK_USER_TOKEN=xoxp-xxxxx
-</pre>
-<p>No Telegram: <code>/slack</code> lista conversas. Numero para abrir, <code>r texto</code> para responder.</p>
-<h3>WhatsApp</h3>
-<p>Usa sua conta WhatsApp existente via Linked Devices. Sem API key.</p>
-<p>1. Inicia o daemon:</p>
-<pre>
+</pre> <p>No Telegram: <code>/slack</code> lista conversas. Numero para abrir, <code>r texto</code> para responder.</p> <h3>WhatsApp</h3> <p>Usa sua conta WhatsApp existente via Linked Devices. Sem API key.</p> <p>1. Inicia o daemon:</p> <pre>
    npx tsx scripts/wa-daemon.ts
-</pre>
-<p>2. Escaneia o QR code no WhatsApp → Settings → Linked Devices</p>
-<p>3. Sessao salva em <code>store/waweb/</code> — so escaneia uma vez</p>
-<p>No Telegram: <code>/wa</code> lista chats. Numero para abrir, <code>r texto</code> para responder.</p>
-<h3>Google Workspace (gws CLI)</h3>
-<p>Acesso completo ao Google Workspace: Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, YouTube, Chat, Keep, Meet, Forms, e mais.</p>
-<p>Usa o <a href="https://github.com/googleworkspace/cli">Google Workspace CLI</a> oficial. O Claude acessa tudo via Bash com o comando <code>gws</code>.</p>
-<p><strong>Instalacao:</strong></p>
-<pre>
+</pre> <p>2. Escaneia o QR code no WhatsApp → Settings → Linked Devices</p> <p>3. Sessao salva em <code>store/waweb/</code> — so escaneia uma vez</p> <p>No Telegram: <code>/wa</code> lista chats. Numero para abrir, <code>r texto</code> para responder.</p> <h3>Google Workspace (gws CLI)</h3> <p>Acesso completo ao Google Workspace: Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, YouTube, Chat, Keep, Meet, Forms, e mais.</p> <p>Usa o <a href="https://github.com/googleworkspace/cli">Google Workspace CLI</a> oficial. O Claude acessa tudo via Bash com o comando <code>gws</code>.</p> <p><strong>Instalacao:</strong></p> <pre>
 npm i -g @googleworkspace/cli
-</pre>
-<p><strong>Setup (uma vez so):</strong></p>
-<pre>
+</pre> <p><strong>Setup (uma vez so):</strong></p> <pre>
 # Opcao 1: Setup automatico (cria projeto GCP + OAuth, requer gcloud)
 gws auth setup --login
 
@@ -641,57 +250,20 @@ gws auth setup --login
 # 2. Baixa credentials.json
 # 3. Move para ~/.config/gws/client_secret.json
 gws auth login
-</pre>
-<p>O <code>gws auth login</code> abre o browser para autorizacao. Depois disso, o token fica salvo criptografado em <code>~/.config/gws/</code>.</p>
-<p><strong>Verificar status:</strong></p>
-<pre>
+</pre> <p>O <code>gws auth login</code> abre o browser para autorizacao. Depois disso, o token fica salvo criptografado em <code>~/.config/gws/</code>.</p> <p><strong>Verificar status:</strong></p> <pre>
 gws auth status
-</pre>
-<p><strong>Servicos disponiveis:</strong></p>
-<table>
-<tr><th>Servico</th><th>O que faz</th><th>Exemplo</th></tr>
-<tr><th>`gmail`</th><th>Email: ler, enviar, labels, buscar</th><th>`gws gmail users messages list --params &#x27;{&quot;userId&quot;:&quot;me&quot;}&#x27;`</th></tr>
-<tr><th>`calendar`</th><th>Eventos, convites, disponibilidade</th><th>`gws calendar events list --params &#x27;{&quot;calendarId&quot;:&quot;primary&quot;}&#x27;`</th></tr>
-<tr><th>`drive`</th><th>Arquivos, pastas, compartilhamento</th><th>`gws drive files list --params &#x27;{&quot;pageSize&quot;:10}&#x27;`</th></tr>
-<tr><th>`sheets`</th><th>Ler e escrever planilhas</th><th>`gws sheets spreadsheets get --params &#x27;{&quot;spreadsheetId&quot;:&quot;...&quot;}&#x27;`</th></tr>
-<tr><th>`docs`</th><th>Google Docs</th><th>`gws docs documents get --params &#x27;{&quot;documentId&quot;:&quot;...&quot;}&#x27;`</th></tr>
-<tr><th>`slides`</th><th>Apresentacoes</th><th>`gws slides presentations get --params &#x27;{&quot;presentationId&quot;:&quot;...&quot;}&#x27;`</th></tr>
-<tr><th>`tasks`</th><th>Tarefas</th><th>`gws tasks tasklists list`</th></tr>
-<tr><th>`people`</th><th>Contatos</th><th>`gws people people connections list --params &#x27;{&quot;resourceName&quot;:&quot;people/me&quot;}&#x27;`</th></tr>
-<tr><th>`chat`</th><th>Google Chat</th><th>`gws chat spaces list`</th></tr>
-<tr><th>`keep`</th><th>Google Keep</th><th>`gws keep notes list`</th></tr>
-<tr><th>`meet`</th><th>Google Meet</th><th>`gws meet conferenceRecords list`</th></tr>
-<tr><th>`forms`</th><th>Google Forms</th><th>`gws forms forms get --params &#x27;{&quot;formId&quot;:&quot;...&quot;}&#x27;`</th></tr>
-<tr><th>`youtube`</th><th>YouTube</th><th>`gws youtube channels list --params &#x27;{&quot;mine&quot;:true,&quot;part&quot;:&quot;snippet&quot;}&#x27;`</th></tr>
-</table>
-<p><strong>Workflows prontos:</strong></p>
-<pre>
+</pre> <p><strong>Servicos disponiveis:</strong></p> <table> <tr><th>Servico</th><th>O que faz</th><th>Exemplo</th></tr> <tr><th>`gmail`</th><th>Email: ler, enviar, labels, buscar</th><th>`gws gmail users messages list --params &#x27;{&quot;userId&quot;:&quot;me&quot;}&#x27;`</th></tr> <tr><th>`calendar`</th><th>Eventos, convites, disponibilidade</th><th>`gws calendar events list --params &#x27;{&quot;calendarId&quot;:&quot;primary&quot;}&#x27;`</th></tr> <tr><th>`drive`</th><th>Arquivos, pastas, compartilhamento</th><th>`gws drive files list --params &#x27;{&quot;pageSize&quot;:10}&#x27;`</th></tr> <tr><th>`sheets`</th><th>Ler e escrever planilhas</th><th>`gws sheets spreadsheets get --params &#x27;{&quot;spreadsheetId&quot;:&quot;...&quot;}&#x27;`</th></tr> <tr><th>`docs`</th><th>Google Docs</th><th>`gws docs documents get --params &#x27;{&quot;documentId&quot;:&quot;...&quot;}&#x27;`</th></tr> <tr><th>`slides`</th><th>Apresentacoes</th><th>`gws slides presentations get --params &#x27;{&quot;presentationId&quot;:&quot;...&quot;}&#x27;`</th></tr> <tr><th>`tasks`</th><th>Tarefas</th><th>`gws tasks tasklists list`</th></tr> <tr><th>`people`</th><th>Contatos</th><th>`gws people people connections list --params &#x27;{&quot;resourceName&quot;:&quot;people/me&quot;}&#x27;`</th></tr> <tr><th>`chat`</th><th>Google Chat</th><th>`gws chat spaces list`</th></tr> <tr><th>`keep`</th><th>Google Keep</th><th>`gws keep notes list`</th></tr> <tr><th>`meet`</th><th>Google Meet</th><th>`gws meet conferenceRecords list`</th></tr> <tr><th>`forms`</th><th>Google Forms</th><th>`gws forms forms get --params &#x27;{&quot;formId&quot;:&quot;...&quot;}&#x27;`</th></tr> <tr><th>`youtube`</th><th>YouTube</th><th>`gws youtube channels list --params &#x27;{&quot;mine&quot;:true,&quot;part&quot;:&quot;snippet&quot;}&#x27;`</th></tr> </table> <p><strong>Workflows prontos:</strong></p> <pre>
 gws workflow +standup-report     # Reunioes de hoje + tarefas abertas
 gws workflow +meeting-prep       # Preparacao para proxima reuniao
 gws workflow +email-to-task      # Converte email em tarefa
 gws workflow +weekly-digest      # Resumo semanal
 gws workflow +file-announce      # Anuncia arquivo no Chat
-</pre>
-<p><strong>Como usar via Telegram:</strong></p>
-<p>Pelo <code>/claude</code>, fale naturalmente:</p>
-<ul>
-<li>"quantas mensagens tenho no inbox"</li>
-<li>"agenda de amanha"</li>
-<li>"lista meus arquivos recentes no Drive"</li>
-<li>"cria um evento amanha as 15h chamado Reuniao"</li>
-<li>"manda email para fulano@email.com sobre X"</li>
-</ul>
-<p>O Claude usa o <code>gws</code> automaticamente via Bash.</p>
-<p><strong>Flags uteis:</strong></p>
-<pre>
+</pre> <p><strong>Como usar via Telegram:</strong></p> <p>Pelo <code>/claude</code>, fale naturalmente:</p> <ul> <li>"quantas mensagens tenho no inbox"</li> <li>"agenda de amanha"</li> <li>"lista meus arquivos recentes no Drive"</li> <li>"cria um evento amanha as 15h chamado Reuniao"</li> <li>"manda email para fulano@email.com sobre X"</li> </ul> <p>O Claude usa o <code>gws</code> automaticamente via Bash.</p> <p><strong>Flags uteis:</strong></p> <pre>
 --format table    Saida em tabela (mais legivel)
 --format csv      Saida em CSV
 --page-all        Pagina automaticamente todos os resultados
 --dry-run         Valida sem enviar (teste)
-</pre>
-<p>---</p>
-<h2>Desenvolvimento</h2>
-<pre>
+</pre> <p>---</p> <h2>Desenvolvimento</h2> <pre>
 npm install          # Instalar deps
 npm run dev          # Dev mode (tsx, sem build)
 npm run build        # Compilar TypeScript
@@ -700,55 +272,47 @@ npm test             # Testes (vitest)
 npm run typecheck    # Type-check sem compilar
 npm run setup        # Wizard interativo
 npm run status       # Health check
-</pre>
-<h3>Deps Python (opcional, para /file-intel)</h3>
-<pre>
+</pre> <h3>Deps Python (opcional, para /file-intel)</h3> <pre>
 pip install -r requirements.txt
-</pre>
-<p>Pacotes: <code>google-genai</code>, <code>python-dotenv</code>, <code>python-docx</code>, <code>python-pptx</code>, <code>pillow</code>, <code>pdfplumber</code>, <code>openpyxl</code></p>
-<p>---</p>
-<h2>Seguranca e Desempenho</h2>
-<p>Auditoria completa em <a href="./docs/security-performance-audit.md">docs/security-performance-audit.md</a>.</p>
-<h3>Resumo de seguranca</h3>
-<table>
-<tr><th>Item</th><th>Severidade</th><th>Status</th></tr>
-<tr><th>`bypassPermissions` no Claude Agent</th><th>HIGH</th><th>Aceito (necessario, mitigado por ALLOWED_CHAT_ID)</th></tr>
-<tr><th>Token dashboard na URL (Referer leak)</th><th>HIGH</th><th>Pendente fix</th></tr>
-<tr><th>CORS wildcard no dashboard</th><th>HIGH</th><th>Pendente fix</th></tr>
-<tr><th>WA daemon sem auth (localhost)</th><th>MEDIUM</th><th>Aceito (localhost only)</th></tr>
-<tr><th>Respin prompt injection</th><th>MEDIUM</th><th>Aceito (self-injection only)</th></tr>
-<tr><th>Sem secrets no git</th><th>OK</th><th>.env no .gitignore</th></tr>
-<tr><th>SQL injection</th><th>OK</th><th>Prepared statements em tudo</th></tr>
-</table>
-<h3>Resumo de desempenho</h3>
-<table>
-<tr><th>Item</th><th>Severidade</th><th>Status</th></tr>
-<tr><th>Maps em memoria sem eviction</th><th>MEDIUM</th><th>Negligivel para single-user</th></tr>
-<tr><th>System prompt Ollama evicted apos 20 msgs</th><th>LOW</th><th>Pendente fix</th></tr>
-<tr><th>Media cleanup so no startup</th><th>LOW</th><th>Pendente fix</th></tr>
-<tr><th>Tasks agendadas sequenciais</th><th>LOW</th><th>Aceito</th></tr>
-<tr><th>SQLite WAL mode</th><th>OK</th><th>Configurado corretamente</th></tr>
-<tr><th>SSE cleanup</th><th>OK</th><th>Solid</th></tr>
-<tr><th>Context tracking</th><th>OK</th><th>Overhead negligivel</th></tr>
-</table>
-<h3>Notas de seguranca para uso</h3>
-<ul>
-<li><strong>Configure <code>ALLOWED_CHAT_ID</code> imediatamente</strong> — sem ele, qualquer usuario Telegram pode usar o bot</li>
-<li>O bot roda com acesso total a maquina (bash, files, rede) — rode somente na sua maquina pessoal</li>
-<li>O dashboard expoe metricas e permite chat — proteja o token</li>
-<li>O WA daemon roda em localhost:4242 sem auth — seguro se so voce tem acesso a maquina</li>
-<li><code>notify.sh</code> pode ser chamado pelo Claude — prompt injection via conteudo externo (paginas web, arquivos) poderia enviar mensagens inesperadas</li>
-</ul>
-<p>---</p>
-<h2>Upstream</h2>
-<ul>
-<li>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Docs completos em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</li>
-<li>Second Brain baseado em <a href="https://github.com/linnoff88-dev/arckhe-second-brain">github.com/linnoff88-dev/second-brain</a>.</li>
-</ul>
-<p>---</p>
-<h2>Licenca</h2>
-<p>MIT</p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-openpcbot">arckhe-openpcbot</a></div>
-</body>
-</html>
+</pre> <p>Pacotes: <code>google-genai</code>, <code>python-dotenv</code>, <code>python-docx</code>, <code>python-pptx</code>, <code>pillow</code>, <code>pdfplumber</code>, <code>openpyxl</code></p> <p>---</p> <h2>Seguranca e Desempenho</h2> <p>Auditoria completa em <a href="./docs/security-performance-audit.md">docs/security-performance-audit.md</a>.</p> <h3>Resumo de seguranca</h3> <table> <tr><th>Item</th><th>Severidade</th><th>Status</th></tr> <tr><th>`bypassPermissions` no Claude Agent</th><th>HIGH</th><th>Aceito (necessario, mitigado por ALLOWED_CHAT_ID)</th></tr> <tr><th>Token dashboard na URL (Referer leak)</th><th>HIGH</th><th>Pendente fix</th></tr> <tr><th>CORS wildcard no dashboard</th><th>HIGH</th><th>Pendente fix</th></tr> <tr><th>WA daemon sem auth (localhost)</th><th>MEDIUM</th><th>Aceito (localhost only)</th></tr> <tr><th>Respin prompt injection</th><th>MEDIUM</th><th>Aceito (self-injection only)</th></tr> <tr><th>Sem secrets no git</th><th>OK</th><th>.env no .gitignore</th></tr> <tr><th>SQL injection</th><th>OK</th><th>Prepared statements em tudo</th></tr> </table> <h3>Resumo de desempenho</h3> <table> <tr><th>Item</th><th>Severidade</th><th>Status</th></tr> <tr><th>Maps em memoria sem eviction</th><th>MEDIUM</th><th>Negligivel para single-user</th></tr> <tr><th>System prompt Ollama evicted apos 20 msgs</th><th>LOW</th><th>Pendente fix</th></tr> <tr><th>Media cleanup so no startup</th><th>LOW</th><th>Pendente fix</th></tr> <tr><th>Tasks agendadas sequenciais</th><th>LOW</th><th>Aceito</th></tr> <tr><th>SQLite WAL mode</th><th>OK</th><th>Configurado corretamente</th></tr> <tr><th>SSE cleanup</th><th>OK</th><th>Solid</th></tr> <tr><th>Context tracking</th><th>OK</th><th>Overhead negligivel</th></tr> </table> <h3>Notas de seguranca para uso</h3> <ul> <li><strong>Configure <code>ALLOWED_CHAT_ID</code> imediatamente</strong> — sem ele, qualquer usuario Telegram pode usar o bot</li> <li>O bot roda com acesso total a maquina (bash, files, rede) — rode somente na sua maquina pessoal</li> <li>O dashboard expoe metricas e permite chat — proteja o token</li> <li>O WA daemon roda em localhost:4242 sem auth — seguro se so voce tem acesso a maquina</li> <li><code>notify.sh</code> pode ser chamado pelo Claude — prompt injection via conteudo externo (paginas web, arquivos) poderia enviar mensagens inesperadas</li> </ul> <p>---</p> <h2>Upstream</h2> <ul> <li>Baseado no <a href="https://github.com/earlyaidopters/claudeclaw">ClaudeClaw</a>. Docs completos em <a href="./CLAUDECLAW_GUIDE.md">CLAUDECLAW_GUIDE.md</a>.</li> <li>Second Brain baseado em <a href="https://github.com/linnoff88-dev/arckhe-second-brain">github.com/linnoff88-dev/second-brain</a>.</li> </ul> <p>---</p> <h2>Licenca</h2> <p>MIT</p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-openpcbot">arckhe-openpcbot</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
